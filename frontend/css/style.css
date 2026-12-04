@@ -1,0 +1,196 @@
+/*
+ * 姓名：冀佳宁 | 学号：24002120625
+ * 时间：2026-12-04 | 大模型：Trae
+ * 首页样式：深色渐变 + canvas 粒子背景 + 玻璃拟态卡片
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #eef1ff;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  overflow-x: hidden;
+}
+
+/* canvas 背景铺满并固定在底层 */
+.jjn_canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.jjn_container {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+}
+
+/* 顶部标题区 */
+.jjn_hero {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: jjn_fadeUp 0.9s ease both;
+}
+
+.jjn_eyebrow {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #9aa3d8;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.jjn_title {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  background: linear-gradient(90deg, #ffd86f, #fc6262, #a18cd1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.jjn_subtitle {
+  font-size: 18px;
+  color: #c7cbea;
+}
+
+/* 信息卡片 */
+.jjn_info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.jjn_info_card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  animation: jjn_fadeUp 0.9s ease both;
+}
+
+.jjn_info_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 216, 111, 0.6);
+}
+
+.jjn_info_label {
+  font-size: 13px;
+  color: #9aa3d8;
+  letter-spacing: 1px;
+}
+
+.jjn_info_value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 页面导航 */
+.jjn_nav {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  animation: jjn_fadeUp 1s ease both;
+}
+
+.jjn_nav_title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #ffd86f;
+  letter-spacing: 2px;
+}
+
+.jjn_nav_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.jjn_nav_card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #eef1ff;
+  background: linear-gradient(135deg, rgba(252, 98, 98, 0.25), rgba(161, 140, 209, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.jjn_nav_card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(252, 98, 98, 0.35);
+  border-color: rgba(255, 216, 111, 0.7);
+}
+
+.jjn_nav_icon {
+  font-size: 28px;
+}
+
+.jjn_nav_name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.jjn_nav_desc {
+  font-size: 13px;
+  color: #c7cbea;
+}
+
+.jjn_nav_tip {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #8a90c0;
+  text-align: center;
+}
+
+/* 底部 */
+.jjn_footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 13px;
+  color: #8a90c0;
+  letter-spacing: 1px;
+}
+
+/* 入场动画 */
+@keyframes jjn_fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
