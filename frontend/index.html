@@ -1,66 +1,171 @@
 <!DOCTYPE html>
 <!--
   姓名：冀佳宁 | 学号：24002120625
-  时间：2026-12-04 | 大模型：Trae
-  大众点评 三级项目 · 首页导航
+  时间：2026-12-04（2026-12-07 方案 B 恢复骨架版） | 大模型：Trae
+  ★ 本页是项目骨架首页（非大众点评业务首页），展示个人信息 + 所有页面入口 + canvas 粒子动画
+  ★ 大众点评内容首页已迁移到 home.html
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>大众点评 - 三级项目</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>冀佳宁 · 大众点评（模仿）· 三级项目</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+  <link rel="stylesheet" href="css/jjn_skeleton.css" />
 </head>
-<body>
-  <!-- canvas 背景动画 -->
-  <canvas id="jjn_bgCanvas" class="jjn_canvas"></canvas>
+<body class="jjn_sk_body">
 
-  <main class="jjn_container">
-    <!-- 顶部信息 -->
-    <header class="jjn_hero">
-      <p class="jjn_eyebrow">高级网页设计 · 三级项目</p>
-      <h1 class="jjn_title">大众点评</h1>
-      <p class="jjn_subtitle">项目类别：模仿</p>
+  <!-- canvas 粒子背景 -->
+  <canvas id="jjn_sk_canvas" class="jjn_sk_canvas"></canvas>
+
+  <div class="jjn_sk_wrap">
+
+    <!-- ========== 页头 ========== -->
+    <header class="jjn_sk_header">
+      <div class="jjn_sk_avatar">JN</div>
+      <h1 class="jjn_sk_title">冀佳宁</h1>
+      <p class="jjn_sk_subtitle">学号 24002120625</p>
+      <div class="jjn_sk_tags">
+        <span class="jjn_sk_tag">高级网页设计 I</span>
+        <span class="jjn_sk_tag jjn_sk_tag_primary">三级项目</span>
+        <span class="jjn_sk_tag">自选 · 模仿</span>
+      </div>
     </header>
 
-    <!-- 信息卡片 -->
-    <section class="jjn_info">
-      <div class="jjn_info_card">
-        <span class="jjn_info_label">姓名</span>
-        <span class="jjn_info_value">冀佳宁</span>
-      </div>
-      <div class="jjn_info_card">
-        <span class="jjn_info_label">学号</span>
-        <span class="jjn_info_value">24002120625</span>
-      </div>
-      <div class="jjn_info_card">
-        <span class="jjn_info_label">项目名称</span>
-        <span class="jjn_info_value">大众点评</span>
-      </div>
-      <div class="jjn_info_card">
-        <span class="jjn_info_label">项目类别</span>
-        <span class="jjn_info_value">模仿</span>
-      </div>
-    </section>
+    <!-- ========== 主体：项目信息 ========== -->
+    <main class="jjn_sk_main">
 
-    <!-- 页面链接导航 -->
-    <section class="jjn_nav">
-      <h2 class="jjn_nav_title">页面导航</h2>
-      <div class="jjn_nav_grid" id="jjn_navGrid">
-        <a class="jjn_nav_card" href="index.html">
-          <span class="jjn_nav_icon">🏠</span>
-          <span class="jjn_nav_name">首页</span>
-          <span class="jjn_nav_desc">项目总入口与导航</span>
+      <section class="jjn_sk_info">
+        <div class="jjn_sk_info_row">
+          <span class="jjn_sk_info_label">项目名称</span>
+          <span class="jjn_sk_info_value">大众点评（模仿）</span>
+        </div>
+        <div class="jjn_sk_info_row">
+          <span class="jjn_sk_info_label">项目类别</span>
+          <span class="jjn_sk_info_value">移动端 · 模仿类</span>
+        </div>
+        <div class="jjn_sk_info_row">
+          <span class="jjn_sk_info_label">后端路径</span>
+          <span class="jjn_sk_info_value">真实后端 · Node.js + Express + MySQL</span>
+        </div>
+        <div class="jjn_sk_info_row">
+          <span class="jjn_sk_info_label">技术栈</span>
+          <span class="jjn_sk_info_value">HTML5 / CSS3 / JS(ES6+) / Express / mysql2</span>
+        </div>
+        <div class="jjn_sk_info_row">
+          <span class="jjn_sk_info_label">后端端口</span>
+          <span class="jjn_sk_info_value">8625</span>
+        </div>
+      </section>
+
+      <!-- 页面链接导航 -->
+      <h2 class="jjn_sk_section_title">页面导航</h2>
+      <section class="jjn_sk_links">
+
+        <a class="jjn_sk_link" href="home.html">
+          <span class="jjn_sk_link_icon">🏪</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">首页 · 大众点评</span>
+            <span class="jjn_sk_link_desc">按移动端截图 1:1 还原（金刚区 + 榜单 + 社区流）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
         </a>
-      </div>
-      <p class="jjn_nav_tip">后续新增的 HTML 页面将在此处追加超链接入口（文件名含 detail 的页面除外）。</p>
-    </section>
 
-    <footer class="jjn_footer">
-      <span>© 2026 冀佳宁 · 24002120625 · 大众点评 三级项目</span>
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="list.html">
+          <span class="jjn_sk_link_icon">📋</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">栏目 / 列表页</span>
+            <span class="jjn_sk_link_desc">分类筛选 + 卡片列表 + 分页（待建）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="detail.html">
+          <span class="jjn_sk_link_icon">📄</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">内容 / 详情页</span>
+            <span class="jjn_sk_link_desc">URL 传参 id 加载（待建）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="login.html">
+          <span class="jjn_sk_link_icon">🔐</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">登录页</span>
+            <span class="jjn_sk_link_desc">表单校验 + token 保持（待建）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="register.html">
+          <span class="jjn_sk_link_icon">📝</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">注册页</span>
+            <span class="jjn_sk_link_desc">表单校验 + 唯一性校验（待建）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="profile.html">
+          <span class="jjn_sk_link_icon">👤</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">个人中心（我的）</span>
+            <span class="jjn_sk_link_desc">用户信息 / 收藏 / 设置（待建）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="search.html">
+          <span class="jjn_sk_link_icon">🔍</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">搜索结果页</span>
+            <span class="jjn_sk_link_desc">关键词搜索 + 结果过滤（待建）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+        <a class="jjn_sk_link" href="database.html">
+          <span class="jjn_sk_link_icon">🗄️</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">数据库连接测试</span>
+            <span class="jjn_sk_link_desc">本地 MySQL 连接验证（演示用）</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+
+      </section>
+
+      <h2 class="jjn_sk_section_title">后台管理（待建）</h2>
+      <section class="jjn_sk_links">
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="admin/login.html">
+          <span class="jjn_sk_link_icon">🛠️</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">后台登录</span>
+            <span class="jjn_sk_link_desc">token 鉴权</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+        <a class="jjn_sk_link jjn_sk_link_disabled" href="admin/dashboard.html">
+          <span class="jjn_sk_link_icon">📊</span>
+          <span class="jjn_sk_link_body">
+            <span class="jjn_sk_link_title">仪表盘</span>
+            <span class="jjn_sk_link_desc">ECharts 真实数据图表</span>
+          </span>
+          <span class="jjn_sk_link_arrow">›</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="jjn_sk_footer">
+      <p>© 2026 大连东软信息学院 · 高级网页设计 I · 三级项目</p>
+      <p>姓名：冀佳宁 &nbsp;·&nbsp; 学号：24002120625</p>
     </footer>
-  </main>
 
-  <script src="js/main.js"></script>
+  </div>
+
+  <script src="js/jjn_skeleton.js"></script>
 </body>
 </html>

@@ -1,0 +1,318 @@
+/*
+ * 姓名：冀佳宁 | 学号：24002120625
+ * 时间：2026-12-07 | 大模型：Trae
+ * 大众点评首页样式（按参考图 1:1，移动端 375px）
+ * 主色体系：红 #ff4d4d + 黄 #ffd100（参考图真实配色，去掉之前的橙色）
+ */
+
+/* ===== Reset ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  color: #222;
+  background: #f2f2f4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Body ===== */
+.jjn_body {
+  max-width: 750px;
+  margin: 0 auto;
+  padding-bottom: 72px;
+  background: #f2f2f4;
+  min-height: 100vh;
+}
+
+/* ===== 顶部 Header ===== */
+.jjn_header {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  padding: 10px 14px 0;
+}
+.jjn_header_row1 {
+  display: flex; align-items: center;
+  gap: 14px;
+  font-size: 14px;
+}
+.jjn_tab { color: #999; font-weight: 400; }
+.jjn_tab_active { color: #111; font-weight: 700; font-size: 16px; }
+.jjn_caret { font-size: 10px; margin-left: 2px; color: #666; }
+.jjn_header_ads {
+  margin-left: auto;
+  background: linear-gradient(90deg, #ff5151, #ff7b3a);
+  color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  white-space: nowrap;
+}
+
+.jjn_header_row2 { display: flex; align-items: center; padding: 10px 0 6px; }
+.jjn_search {
+  flex: 1;
+  display: flex; align-items: center;
+  background: #f4f4f4;
+  border-radius: 99px;
+  padding: 7px 6px 7px 14px;
+}
+.jjn_search_icon { color: #999; font-size: 14px; margin-right: 6px; }
+.jjn_search_input {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 13px; color: #333;
+}
+.jjn_search_cam { color: #666; margin: 0 6px; font-size: 14px; }
+.jjn_search_btn {
+  background: #ffd100;
+  color: #222;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 14px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+}
+
+/* 得金币条（放在 header 同一块白色区域底部） */
+.jjn_goldbar {
+  padding: 6px 0 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.jjn_gold_logo { font-size: 16px; }
+.jjn_gold_text {
+  background: linear-gradient(90deg, #ff7b00, #ffb000);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 13px; font-weight: 700;
+}
+
+/* ===== 金刚区 ===== */
+.jjn_knav {
+  background: #fff;
+  margin-bottom: 6px;
+  padding: 8px 4px 6px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.jjn_knav_item {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.jjn_knav_item:active { transform: scale(0.9); }
+.jjn_knav_icon {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin-bottom: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.jjn_knav_label { font-size: 11px; color: #333; }
+
+/* ===== 榜单 Banner（参考图：左点评榜单+必吃+必玩竖卡，右免费试卡） ===== */
+.jjn_rank {
+  background: #fff;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+}
+.jjn_rank_left { flex: 1; min-width: 0; }
+.jjn_rank_tag {
+  font-size: 12px; color: #888;
+  margin-bottom: 8px;
+}
+.jjn_rank_cards { display: flex; gap: 6px; }
+.jjn_rank_card {
+  flex: 1;
+  height: 48px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+.jjn_rank_eat  { background: linear-gradient(135deg,#ff6a44,#ff3b30); }
+.jjn_rank_play { background: linear-gradient(135deg,#4ecf8e,#2bbf6b); }
+.jjn_rank_title { letter-spacing: 1px; }
+.jjn_rank_arrow { font-size: 14px; opacity: .85; }
+
+.jjn_rank_right {
+  width: 108px;
+  background: linear-gradient(135deg,#fff3d6,#ffe5a8);
+  border-radius: 8px;
+  padding: 8px 10px;
+  position: relative;
+  overflow: hidden;
+}
+.jjn_rank_free {
+  display: inline-block;
+  background: #ff4d4d; color: #fff;
+  font-size: 11px; padding: 2px 6px; border-radius: 4px;
+  font-weight: 700; margin-bottom: 4px;
+}
+.jjn_rank_count { font-size: 11px; color: #b87c18; font-weight: 600; line-height: 1.3; }
+.jjn_rank_thumb {
+  position: absolute; right: -6px; bottom: -10px;
+  font-size: 50px; opacity: .75;
+}
+
+/* ===== 社区内容流 ===== */
+.jjn_feed { padding: 6px 10px 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* 榜单条（左边缩略图 + 右边标题排行） */
+.jjn_rank_strip {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+.jjn_rank_strip_cover {
+  width: 64px; height: 64px;
+  border-radius: 8px;
+  background: #e8e8e8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+.jjn_rank_strip_body { flex: 1; min-width: 0; }
+.jjn_rank_strip_title { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 4px; }
+.jjn_rank_strip_sub { font-size: 12px; color: #999; }
+.jjn_rank_strip_sub .jjn_badge {
+  display: inline-block;
+  background: #fff0e6;
+  color: #ff7a3b;
+  font-size: 11px; padding: 1px 6px; border-radius: 3px;
+  margin-right: 4px;
+}
+
+/* 免费试卡片（大封面 + 价格划线 + 标题） */
+.jjn_freecard {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+.jjn_freecard_cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg,#ffd9c2,#ff7a3b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px;
+  color: #fff;
+}
+.jjn_freecard_badge {
+  position: absolute; top: 8px; left: 8px;
+  background: #ff4d4d; color: #fff;
+  font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 700;
+}
+.jjn_freecard_body { padding: 10px 12px; }
+.jjn_freecard_title {
+  font-size: 14px; font-weight: 600; color: #222;
+  margin-bottom: 4px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jjn_freecard_price { font-size: 13px; color: #666; }
+.jjn_freecard_price .jjn_now { color: #ff4d4d; font-size: 16px; font-weight: 700; margin-right: 4px; }
+.jjn_freecard_price .jjn_old { text-decoration: line-through; color: #bbb; font-size: 12px; margin-right: 8px; }
+.jjn_freecard_price .jjn_dist { color: #999; font-size: 12px; }
+
+/* 用户点评帖 */
+.jjn_post {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  padding: 12px;
+}
+.jjn_post_head {
+  font-size: 15px; font-weight: 700; color: #222;
+  margin-bottom: 8px;
+}
+.jjn_post_imgs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.jjn_post_img {
+  aspect-ratio: 1;
+  background: #e8e8e8;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+}
+.jjn_post_tags {
+  margin-bottom: 6px;
+  font-size: 12px; color: #576b95;
+}
+.jjn_post_tags span { margin-right: 8px; }
+.jjn_post_text {
+  font-size: 13px; color: #555; line-height: 1.55;
+  margin-bottom: 8px;
+}
+.jjn_post_loc {
+  display: inline-block;
+  background: #eaf2ff;
+  color: #3a8bff;
+  font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  margin-bottom: 8px;
+}
+.jjn_post_foot {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: #999;
+  padding-top: 8px; border-top: 1px solid #f4f4f4;
+}
+.jjn_post_author { display: flex; align-items: center; gap: 6px; }
+.jjn_post_avatar {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg,#ff7a3b,#ff4d4d);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 11px; font-weight: 700;
+}
+.jjn_post_likes { color: #999; }
+.jjn_post_likes .jjn_heart { color: #ff4d4d; margin-right: 2px; }
+
+/* ===== 页脚 ===== */
+.jjn_endmark {
+  text-align: center; font-size: 12px; color: #bbb;
+  padding: 20px 0 12px;
+}
+.jjn_footer {
+  text-align: center; font-size: 10px; color: #ccc;
+  padding: 4px 8px 12px;
+}
+
+/* ===== 底部 TabBar ===== */
+.jjn_tabbar {
+  position: fixed; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 750px;
+  height: 58px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.jjn_tabbar_item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 10px; color: #999;
+  padding: 4px 0;
+}
+.jjn_tabbar_item.jjn_tabbar_active { color: #ff4d4d; }
+.jjn_tabbar_icon { font-size: 20px; margin-bottom: 2px; line-height: 1; }
+.jjn_tabbar_center { margin-top: -14px; }
+.jjn_tabbar_plus {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #ff4d4d;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 300;
+  box-shadow: 0 4px 10px rgba(255,77,77,.35);
+}

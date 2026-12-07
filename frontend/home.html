@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-07 | 大模型：Trae
+  大众点评 - 首页（模仿）· 按移动端截图 1:1 还原
+  ★ 本页是大众点评内容首页，对应 AGENTS.md 里的 list.html 栏目/列表页（移动端）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>大众点评 - 大连</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+</head>
+<body class="jjn_body">
+
+  <!-- ========== 顶部 Header ========== -->
+  <header class="jjn_header">
+    <div class="jjn_header_row1">
+      <span class="jjn_tab">关注</span>
+      <span class="jjn_tab jjn_tab_active">大连<span class="jjn_caret">▾</span></span>
+      <span class="jjn_tab">附近</span>
+      <span class="jjn_tab">热点</span>
+      <span class="jjn_header_ads">🎁 1台</span>
+    </div>
+    <div class="jjn_header_row2">
+      <div class="jjn_search">
+        <span class="jjn_search_icon">🔍</span>
+        <input class="jjn_search_input" type="text" value="黄泥川农家全羊旅顺" readonly />
+        <span class="jjn_search_cam">📷</span>
+        <button class="jjn_search_btn">搜索</button>
+      </div>
+    </div>
+    <!-- 得金币条 -->
+    <div class="jjn_goldbar">
+      <span class="jjn_gold_logo">💰</span>
+      <span class="jjn_gold_text">得金币</span>
+    </div>
+  </header>
+
+  <!-- ========== 主体 Main ========== -->
+  <main class="jjn_main">
+
+    <!-- 金刚区：10 个分类，两行 5 + 5（emoji） -->
+    <nav class="jjn_knav" id="jjn_knav">
+      <!-- JS 注入 -->
+    </nav>
+
+    <!-- 榜单 Banner（参考图：点评榜单 吃喝玩乐指南，左卡必吃+必玩 竖卡，右卡免费试） -->
+    <section class="jjn_rank">
+      <div class="jjn_rank_left">
+        <div class="jjn_rank_tag">点评榜单 吃喝玩乐指南 →</div>
+        <div class="jjn_rank_cards">
+          <div class="jjn_rank_card jjn_rank_eat">
+            <span class="jjn_rank_title">必吃榜</span>
+            <span class="jjn_rank_arrow">›</span>
+          </div>
+          <div class="jjn_rank_card jjn_rank_play">
+            <span class="jjn_rank_title">必玩榜</span>
+            <span class="jjn_rank_arrow">›</span>
+          </div>
+        </div>
+      </div>
+      <div class="jjn_rank_right">
+        <div class="jjn_rank_free">免费试</div>
+        <div class="jjn_rank_count">3 万个活动在线 ›</div>
+        <div class="jjn_rank_thumb">🍽️</div>
+      </div>
+    </section>
+
+    <!-- 社区内容流（参考图：榜单条 + 免费试卡片 + 用户点评） -->
+    <section class="jjn_feed">
+      <!-- JS 注入（榜单条目 / 免费试 / 点评帖） -->
+    </section>
+
+    <div class="jjn_endmark">—— 我是有底线的 ——</div>
+  </main>
+
+  <!-- ========== 底部 Footer ========== -->
+  <footer class="jjn_footer">
+    <span>© 2026 冀佳宁 · 24002120625 · 大众点评 三级项目</span>
+  </footer>
+
+  <!-- ========== 底部 Tab Bar ========== -->
+  <nav class="jjn_tabbar">
+    <div class="jjn_tabbar_item jjn_tabbar_active">
+      <span class="jjn_tabbar_icon">🏠</span><span>首页</span>
+    </div>
+    <div class="jjn_tabbar_item">
+      <span class="jjn_tabbar_icon">🗺️</span><span>地图</span>
+    </div>
+    <div class="jjn_tabbar_item jjn_tabbar_center">
+      <span class="jjn_tabbar_icon jjn_tabbar_plus">＋</span>
+    </div>
+    <div class="jjn_tabbar_item">
+      <span class="jjn_tabbar_icon">💬</span><span>消息</span>
+    </div>
+    <div class="jjn_tabbar_item">
+      <span class="jjn_tabbar_icon">👤</span><span>我的</span>
+    </div>
+  </nav>
+
+  <script src="js/jjn_home.js"></script>
+</body>
+</html>

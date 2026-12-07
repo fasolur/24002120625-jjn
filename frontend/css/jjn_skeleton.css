@@ -1,0 +1,170 @@
+/*
+ * 姓名：冀佳宁 | 学号：24002120625
+ * 时间：2026-12-07 | 大模型：Trae
+ * 骨架首页独立样式（不覆盖 home.html 的 jianingji.css）
+ */
+
+.jjn_sk_body {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #e2e8f0;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* canvas 粒子背景 */
+.jjn_sk_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.jjn_sk_wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+}
+
+/* ===== 页头 ===== */
+.jjn_sk_header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: jjn_fadeInDown .8s ease-out;
+}
+@keyframes jjn_fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.jjn_sk_avatar {
+  width: 88px; height: 88px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff4d4d, #ffd100);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(255,77,77,.4);
+}
+.jjn_sk_title {
+  font-size: 28px; font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+.jjn_sk_subtitle {
+  font-size: 14px; color: #94a3b8;
+  margin-bottom: 16px;
+}
+.jjn_sk_tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.jjn_sk_tag {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(255,255,255,.12);
+}
+.jjn_sk_tag_primary {
+  background: linear-gradient(90deg, rgba(255,77,77,.25), rgba(255,209,0,.2));
+  border-color: rgba(255,209,0,.4);
+  color: #ffd100;
+}
+
+/* ===== 项目信息 ===== */
+.jjn_sk_info {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 4px 18px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+}
+.jjn_sk_info_row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(255,255,255,.08);
+  font-size: 13px;
+}
+.jjn_sk_info_row:last-child { border-bottom: none; }
+.jjn_sk_info_label { color: #94a3b8; }
+.jjn_sk_info_value { color: #e2e8f0; font-weight: 500; }
+
+/* ===== 区块标题 ===== */
+.jjn_sk_section_title {
+  font-size: 14px;
+  color: #ffd100;
+  margin: 24px 4px 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== 页面链接卡片 ===== */
+.jjn_sk_links {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.jjn_sk_link {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .2s;
+  backdrop-filter: blur(10px);
+}
+.jjn_sk_link:hover {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,209,0,.4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.3);
+}
+.jjn_sk_link:active { transform: translateY(0); }
+.jjn_sk_link_disabled { opacity: .55; }
+.jjn_sk_link_disabled:hover {
+  border-color: rgba(255,255,255,.15);
+  box-shadow: none;
+  transform: none;
+}
+.jjn_sk_link_icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255,77,77,.25), rgba(255,209,0,.15));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.jjn_sk_link_body { flex: 1; min-width: 0; }
+.jjn_sk_link_title {
+  display: block;
+  font-size: 15px; font-weight: 600; color: #fff;
+  margin-bottom: 2px;
+}
+.jjn_sk_link_desc {
+  display: block;
+  font-size: 12px; color: #94a3b8;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jjn_sk_link_arrow {
+  color: #64748b; font-size: 20px;
+  transition: transform .2s;
+}
+.jjn_sk_link:hover .jjn_sk_link_arrow {
+  transform: translateX(3px);
+  color: #ffd100;
+}
+
+/* ===== 页脚 ===== */
+.jjn_sk_footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.8;
+}

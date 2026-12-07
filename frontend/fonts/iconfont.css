@@ -1,0 +1,33 @@
+/*
+ * 姓名：冀佳宁 | 学号：24002120625
+ * 时间：2026-12-07 | 大模型：Trae
+ * iconfont 本地字体 CSS（源：font_5242167_zmdijgi1pwe，已全部本地，无 CDN）
+ */
+@font-face {
+  font-family: "iconfont"; /* Project id 5242167 */
+  src: url('iconfont.woff2?t=1791774351423') format('woff2'),
+       url('iconfont.woff?t=1791774351423') format('woff'),
+       url('iconfont.ttf?t=1791774351423') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-meishi:before             { content: "\e61f"; }
+.icon-xiuxianyule:before        { content: "\e683"; }
+.icon-building:before           { content: "\e8a3"; }
+.icon-quanbufuwu-active:before  { content: "\e601"; }
+.icon-dache:before              { content: "\e698"; }
+.icon-a-jiudianminsu-jian:before { content: "\e63b"; }
+.icon-weibiaoti-2-14:before     { content: "\ec81"; }
+.icon-dianying:before           { content: "\e6d4"; }
+.icon-anmo:before               { content: "\e600"; }
+.icon-waimai:before             { content: "\fef9"; }
+
+/* 占位：本次截图中金刚区的「特价团」和「全部服务」用现有 icon-quanbufuwu-active 复用，
+   如有专用 glyph 可按 font_class 在此追加。 */
