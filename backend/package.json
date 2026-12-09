@@ -7,13 +7,18 @@
     "start": "node src/app.js",
     "dev": "node src/app.js"
   },
-  "keywords": ["dianping", "express"],
+  "keywords": [
+    "dianping",
+    "express"
+  ],
   "author": "冀佳宁",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.11.4"
   }
 }

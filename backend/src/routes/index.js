@@ -10,10 +10,12 @@ const jjn_healthRouter = require('./health');
 const jjn_dbTestRouter = require('./dbTest');
 const jjn_categoryRouter = require('./category');
 const jjn_shopRouter = require('./shop');
+const jjn_userRouter = require('./user');
 
 jjn_router.use('/health', jjn_healthRouter);
 jjn_router.use('/db-test', jjn_dbTestRouter);
 jjn_router.use('/category', jjn_categoryRouter);
 jjn_router.use('/shop', jjn_shopRouter);
+jjn_router.use('/user', jjn_userRouter);
 
 module.exports = jjn_router;
