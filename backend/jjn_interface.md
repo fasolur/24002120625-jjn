@@ -336,3 +336,24 @@
   ```
 - **说明**：按 created_at 倒序；前端将 UTC 时间转本地展示
 - **修改时间**：2026-12-09
+
+## 13. 后台管理接口（全部需 token：Authorization: Bearer xxx，未登录返回 HTTP 401）
+- **修改时间**：2026-12-09
+- **商户**：
+  | 接口 | 方法 | 参数 | 响应 |
+  |---|---|---|---|
+  | /api/admin/shop/list | GET | page,size,kw(名称/简介模糊) | `{code:0,data:{total,page,size,list:[商户...]}}` |
+  | /api/admin/shop/add | POST | body: name*,cover_img,rating,avg_price,address,category_id,review_count,distance,praise_rate,intro | `{code:0,data:{id}}` |
+  | /api/admin/shop/:id | PUT | 同上 body | `{code:0,message:"修改成功"}` |
+  | /api/admin/shop/:id | DELETE | - | `{code:0,message:"删除成功"}` |
+- **分类**：
+  | /api/admin/category/add | POST | name*,icon,sort_order | `{code:0,data:{id}}` |
+  | /api/admin/category/:id | PUT | 同上 | `{code:0}` |
+  | /api/admin/category/:id | DELETE | -（商户分类置空，不级联删） | `{code:0}` |
+- **用户**：
+  | /api/admin/user/list | GET | page,size,kw(手机号/昵称) | `{code:0,data:{total,page,size,list:[用户...]}}`（不含 password_hash） |
+  | /api/admin/user/:id | PUT | nickname*,bio,gender | `{code:0}` |
+  | /api/admin/user/:id | DELETE | - | `{code:0}` |
+- **统计**：
+  | /api/admin/stat/overview | GET | - | `{code:0,data:{totals:{shop_total,user_total,review_total,category_total,rating_avg,price_avg},rating_dist:[{label,cnt}],category_dist:[{name,cnt}],top_hot:[{name,hot}]}}` |
+- **实测记录**（2026-12-09）：无 token→401 ✓；13800001001/123456 登录→token ✓；stat 返回 16 商户/9 用户/8 评价 ✓；kw=羊 搜索 ✓；新增#17→PUT→DELETE 全链路 ✓

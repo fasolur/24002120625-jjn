@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 后台用户管理：列表(分页+搜索) + 编辑(昵称/签名/性别) + 删除
+  ★ 接口：GET /api/admin/user/list · PUT /api/admin/user/:id · DELETE /api/admin/user/:id（需 token）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理 · 大众点评后台</title>
+  <link rel="stylesheet" href="../css/jianingji.css" />
+</head>
+
+<body class="jjn_adm_body">
+
+  <div class="jjn_adm_layout">
+
+    <aside class="jjn_adm_sidebar">
+      <div class="jjn_adm_logo">👥 点评后台</div>
+      <nav class="jjn_adm_nav">
+        <a class="jjn_adm_nav_item" href="dashboard.html">📊 仪表盘</a>
+        <a class="jjn_adm_nav_item" href="shops.html">🏪 商户管理</a>
+        <a class="jjn_adm_nav_item" href="categories.html">📁 分类管理</a>
+        <a class="jjn_adm_nav_item jjn_adm_nav_active" href="users.html">👤 用户管理</a>
+        <a class="jjn_adm_nav_item" href="../home.html">🏠 返回前台</a>
+      </nav>
+      <button class="jjn_adm_logout" id="jjn_adm_logout" type="button">退出登录</button>
+    </aside>
+
+    <main class="jjn_adm_main">
+      <div class="jjn_adm_toolbar">
+        <h1 class="jjn_adm_title">用户管理</h1>
+        <div class="jjn_adm_toolbar_right">
+          <input class="jjn_adm_search" id="jjn_adm_user_kw" type="search" placeholder="按手机号/昵称搜索" />
+          <button class="jjn_adm_btn jjn_adm_btn_search" id="jjn_adm_user_search" type="button">搜索</button>
+        </div>
+      </div>
+
+      <table class="jjn_adm_table">
+        <thead>
+          <tr><th>ID</th><th>手机号</th><th>昵称</th><th>性别</th><th>签名</th><th>点评数</th><th>操作</th></tr>
+        </thead>
+        <tbody id="jjn_adm_user_tbody"><tr><td colspan="7" class="jjn_adm_loading">加载中...</td></tr></tbody>
+      </table>
+
+      <div class="jjn_adm_pager">
+        <button class="jjn_adm_pager_btn" id="jjn_adm_user_prev" type="button">‹ 上一页</button>
+        <span class="jjn_adm_pager_info" id="jjn_adm_user_info">-</span>
+        <button class="jjn_adm_pager_btn" id="jjn_adm_user_next" type="button">下一页 ›</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="jjn_adm_modal" id="jjn_adm_user_modal" hidden>
+    <div class="jjn_adm_modal_mask"></div>
+    <div class="jjn_adm_modal_box">
+      <h2 class="jjn_adm_modal_title" id="jjn_adm_user_modal_title">编辑用户</h2>
+      <form id="jjn_adm_user_form">
+        <label class="jjn_adm_field"><span>昵称 *</span><input name="nickname" type="text" required maxlength="50" /></label>
+        <label class="jjn_adm_field"><span>个性签名</span><input name="bio" type="text" maxlength="140" /></label>
+        <label class="jjn_adm_field"><span>性别</span>
+          <select name="gender">
+            <option value="secret">保密</option>
+            <option value="male">男</option>
+            <option value="female">女</option>
+          </select>
+        </label>
+        <div class="jjn_adm_modal_btns">
+          <button class="jjn_adm_btn" type="button" id="jjn_adm_user_cancel">取消</button>
+          <button class="jjn_adm_btn jjn_adm_btn_add" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/jjn_admin_common.js"></script>
+  <script src="../js/jjn_admin_users.js"></script>
+</body>
+</html>

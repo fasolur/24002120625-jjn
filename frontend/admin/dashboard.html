@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 后台仪表盘（数据全部来自 GET /api/admin/stat/overview，禁止写死）
+  ★ 图表：本地 ECharts（js/lib/echarts.min.js，无 CDN）
+  ★ 图表：分类商户数（饼图）+ 评分分布（柱状图）+ 热门指数TOP5（条形图）
+  ★ 鉴权：加载时校验 token，未登录跳转 ../login.html
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台仪表盘 · 大众点评（模仿）</title>
+  <link rel="stylesheet" href="../css/jianingji.css" />
+</head>
+
+<body class="jjn_adm_body">
+
+  <div class="jjn_adm_layout">
+
+    <!-- ===== 侧边导航 ===== -->
+    <aside class="jjn_adm_sidebar">
+      <div class="jjn_adm_logo">👥 点评后台</div>
+      <nav class="jjn_adm_nav">
+        <a class="jjn_adm_nav_item jjn_adm_nav_active" href="dashboard.html">📊 仪表盘</a>
+        <a class="jjn_adm_nav_item" href="shops.html">🏪 商户管理</a>
+        <a class="jjn_adm_nav_item" href="categories.html">📁 分类管理</a>
+        <a class="jjn_adm_nav_item" href="users.html">👤 用户管理</a>
+        <a class="jjn_adm_nav_item" href="../home.html">🏠 返回前台</a>
+      </nav>
+      <button class="jjn_adm_logout" id="jjn_adm_logout" type="button">退出登录</button>
+    </aside>
+
+    <!-- ===== 主区 ===== -->
+    <main class="jjn_adm_main">
+      <h1 class="jjn_adm_title">数据仪表盘</h1>
+
+      <!-- 统计卡片（接口 totals） -->
+      <div class="jjn_adm_cards" id="jjn_adm_cards">
+        <div class="jjn_adm_card"><span class="jjn_adm_card_num" id="jjn_adm_card_shop">--</span><span class="jjn_adm_card_label">商户总数</span></div>
+        <div class="jjn_adm_card"><span class="jjn_adm_card_num" id="jjn_adm_card_user">--</span><span class="jjn_adm_card_label">用户总数</span></div>
+        <div class="jjn_adm_card"><span class="jjn_adm_card_num" id="jjn_adm_card_review">--</span><span class="jjn_adm_card_label">评价总数</span></div>
+        <div class="jjn_adm_card"><span class="jjn_adm_card_num" id="jjn_adm_card_cat">--</span><span class="jjn_adm_card_label">分类总数</span></div>
+        <div class="jjn_adm_card"><span class="jjn_adm_card_num" id="jjn_adm_card_rating">--</span><span class="jjn_adm_card_label">平均评分</span></div>
+        <div class="jjn_adm_card"><span class="jjn_adm_card_num" id="jjn_adm_card_price">--</span><span class="jjn_adm_card_label">平均人均(元)</span></div>
+      </div>
+
+      <!-- 图表区 -->
+      <div class="jjn_adm_charts">
+        <div class="jjn_adm_chart_box"><h2 class="jjn_adm_chart_title">各分类商户数</h2><div id="jjn_adm_chart_pie" class="jjn_adm_chart"></div></div>
+        <div class="jjn_adm_chart_box"><h2 class="jjn_adm_chart_title">商户评分分布</h2><div id="jjn_adm_chart_bar" class="jjn_adm_chart"></div></div>
+        <div class="jjn_adm_chart_box jjn_adm_chart_wide"><h2 class="jjn_adm_chart_title">热门指数 TOP5</h2><div id="jjn_adm_chart_hot" class="jjn_adm_chart"></div></div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="../js/lib/echarts.min.js"></script>
+  <script src="../js/jjn_admin_common.js"></script>
+  <script src="../js/jjn_admin_dashboard.js"></script>
+</body>
+</html>

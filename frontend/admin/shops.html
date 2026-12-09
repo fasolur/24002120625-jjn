@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 后台商户管理：列表(分页+搜索) + 新增 + 编辑 + 删除
+  ★ 接口：GET/POST/PUT/DELETE /api/admin/shop/*（全部需 token，401 跳登录）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商户管理 · 大众点评后台</title>
+  <link rel="stylesheet" href="../css/jianingji.css" />
+</head>
+
+<body class="jjn_adm_body">
+
+  <div class="jjn_adm_layout">
+
+    <!-- ===== 侧边导航 ===== -->
+    <aside class="jjn_adm_sidebar">
+      <div class="jjn_adm_logo">👥 点评后台</div>
+      <nav class="jjn_adm_nav">
+        <a class="jjn_adm_nav_item" href="dashboard.html">📊 仪表盘</a>
+        <a class="jjn_adm_nav_item jjn_adm_nav_active" href="shops.html">🏪 商户管理</a>
+        <a class="jjn_adm_nav_item" href="categories.html">📁 分类管理</a>
+        <a class="jjn_adm_nav_item" href="users.html">👤 用户管理</a>
+        <a class="jjn_adm_nav_item" href="../home.html">🏠 返回前台</a>
+      </nav>
+      <button class="jjn_adm_logout" id="jjn_adm_logout" type="button">退出登录</button>
+    </aside>
+
+    <!-- ===== 主区 ===== -->
+    <main class="jjn_adm_main">
+      <div class="jjn_adm_toolbar">
+        <h1 class="jjn_adm_title">商户管理</h1>
+        <div class="jjn_adm_toolbar_right">
+          <input class="jjn_adm_search" id="jjn_adm_shop_kw" type="search" placeholder="按名称/简介搜索" />
+          <button class="jjn_adm_btn jjn_adm_btn_search" id="jjn_adm_shop_search" type="button">搜索</button>
+          <button class="jjn_adm_btn jjn_adm_btn_add" id="jjn_adm_shop_add" type="button">＋ 新增商户</button>
+        </div>
+      </div>
+
+      <table class="jjn_adm_table">
+        <thead>
+          <tr><th>ID</th><th>名称</th><th>分类</th><th>评分</th><th>人均</th><th>距离</th><th>点评数</th><th>操作</th></tr>
+        </thead>
+        <tbody id="jjn_adm_shop_tbody"><tr><td colspan="8" class="jjn_adm_loading">加载中...</td></tr></tbody>
+      </table>
+
+      <div class="jjn_adm_pager">
+        <button class="jjn_adm_pager_btn" id="jjn_adm_shop_prev" type="button">‹ 上一页</button>
+        <span class="jjn_adm_pager_info" id="jjn_adm_shop_info">-</span>
+        <button class="jjn_adm_pager_btn" id="jjn_adm_shop_next" type="button">下一页 ›</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="jjn_adm_modal" id="jjn_adm_shop_modal" hidden>
+    <div class="jjn_adm_modal_mask"></div>
+    <div class="jjn_adm_modal_box">
+      <h2 class="jjn_adm_modal_title" id="jjn_adm_shop_modal_title">新增商户</h2>
+      <form id="jjn_adm_shop_form">
+        <label class="jjn_adm_field"><span>名称 *</span><input name="name" type="text" required maxlength="120" /></label>
+        <label class="jjn_adm_field"><span>分类</span><select name="category_id" id="jjn_adm_shop_cat_select"></select></label>
+        <div class="jjn_adm_field_row">
+          <label class="jjn_adm_field"><span>评分(0-5)</span><input name="rating" type="number" step="0.1" min="0" max="5" value="4.5" /></label>
+          <label class="jjn_adm_field"><span>人均(元)</span><input name="avg_price" type="number" min="0" value="80" /></label>
+        </div>
+        <div class="jjn_adm_field_row">
+          <label class="jjn_adm_field"><span>距离</span><input name="distance" type="text" value="1.0km" /></label>
+          <label class="jjn_adm_field"><span>点评数</span><input name="review_count" type="number" min="0" value="100" /></label>
+        </div>
+        <div class="jjn_adm_field_row">
+          <label class="jjn_adm_field"><span>热门指数*100</span><input name="praise_rate" type="number" min="0" value="8500" /></label>
+          <label class="jjn_adm_field"><span>封面URL(可空)</span><input name="cover_img" type="text" /></label>
+        </div>
+        <label class="jjn_adm_field"><span>地址</span><input name="address" type="text" maxlength="300" /></label>
+        <label class="jjn_adm_field"><span>简介</span><input name="intro" type="text" maxlength="300" /></label>
+        <div class="jjn_adm_modal_btns">
+          <button class="jjn_adm_btn" type="button" id="jjn_adm_shop_cancel">取消</button>
+          <button class="jjn_adm_btn jjn_adm_btn_add" type="submit" id="jjn_adm_shop_save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/jjn_admin_common.js"></script>
+  <script src="../js/jjn_admin_shops.js"></script>
+</body>
+</html>

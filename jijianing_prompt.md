@@ -217,3 +217,17 @@
   - detail.html：打车按钮 emoji 🚗 替换为 `icon-dache` 图标
   - jianingji.css：追加 `.jjn_knav_icon .iconfont`（26px 品牌红）与 `.jjn_detail_toll .iconfont`（18px）样式
   - 共 9 处 iconfont 使用（首页金刚区 8 + 详情页打车 1），满足 ≥3 处要求
+
+## 2026-12-09（七）后台管理整套（3 实体全量 CRUD + 仪表盘）
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 按既定顺序执行最后第①步：后台管理——shop/category/user 三实体全量 CRUD（列表+搜索+分页+新增+编辑+删除）、/api/admin/stat/overview 仪表盘数据、全部 token 校验 401、前端 admin 四页 + 本地 ECharts。
+- **产出与修改**：
+  - 后端 `controllers/admin.js` + `routes/admin.js`（router.use(jjn_auth) 统一鉴权）：商户列表(kw搜索+分页)/新增/编辑/删除；分类增删改（DELETE 外键置空不级联）；用户列表(手机号/昵称搜索+分页,剔除password_hash)/编辑/删除；统计接口（totals 6项 + 评分分布 + 分类商户数 + 热门指数TOP5，全部 SQL 实时聚合，无写死）
+  - 前端 `admin/dashboard.html`：6 张统计卡（数字滚动动画）+ 3 张 ECharts（饼图/柱状图/横向条形图），echarts.min.js 1MB 下载至 `js/lib/`（npmmirror，本地无 CDN）
+  - 前端 `admin/shops.html / categories.html / users.html` + 对应 JS：表格 + 搜索 + 分页 + 弹窗表单增改 + confirm 删除
+  - 前端 `js/jjn_admin_common.js`：token 读取(jjn_token，与前台登录页一致)、jjn_adm_fetch 统一带 Authorization、401 统一跳转 ../login.html（后台页面加载即校验）
+  - CSS 追加 .jjn_adm_* 全套后台样式（侧边导航/表格/弹窗/卡片/图表容器）
+  - index.html 骨架页：后台管理 4 个入口由"待建"置为启用
+  - 实测：无 token 401 ✓；登录 13800001001/123456 → token ✓；stat/overview 真实数据 ✓；商户 新增#17→编辑→删除 全链路 ✓
+  - 追加 jjn_interface.md 第13节

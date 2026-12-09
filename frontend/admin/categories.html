@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 后台分类管理：列表(GET /api/category/list) + 新增/编辑/删除(/api/admin/category/*，需 token)
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分类管理 · 大众点评后台</title>
+  <link rel="stylesheet" href="../css/jianingji.css" />
+</head>
+
+<body class="jjn_adm_body">
+
+  <div class="jjn_adm_layout">
+
+    <aside class="jjn_adm_sidebar">
+      <div class="jjn_adm_logo">👥 点评后台</div>
+      <nav class="jjn_adm_nav">
+        <a class="jjn_adm_nav_item" href="dashboard.html">📊 仪表盘</a>
+        <a class="jjn_adm_nav_item" href="shops.html">🏪 商户管理</a>
+        <a class="jjn_adm_nav_item jjn_adm_nav_active" href="categories.html">📁 分类管理</a>
+        <a class="jjn_adm_nav_item" href="users.html">👤 用户管理</a>
+        <a class="jjn_adm_nav_item" href="../home.html">🏠 返回前台</a>
+      </nav>
+      <button class="jjn_adm_logout" id="jjn_adm_logout" type="button">退出登录</button>
+    </aside>
+
+    <main class="jjn_adm_main">
+      <div class="jjn_adm_toolbar">
+        <h1 class="jjn_adm_title">分类管理</h1>
+        <div class="jjn_adm_toolbar_right">
+          <button class="jjn_adm_btn jjn_adm_btn_add" id="jjn_adm_cat_add" type="button">＋ 新增分类</button>
+        </div>
+      </div>
+
+      <table class="jjn_adm_table">
+        <thead>
+          <tr><th>ID</th><th>图标</th><th>分类名称</th><th>排序</th><th>操作</th></tr>
+        </thead>
+        <tbody id="jjn_adm_cat_tbody"><tr><td colspan="5" class="jjn_adm_loading">加载中...</td></tr></tbody>
+      </table>
+    </main>
+
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="jjn_adm_modal" id="jjn_adm_cat_modal" hidden>
+    <div class="jjn_adm_modal_mask"></div>
+    <div class="jjn_adm_modal_box">
+      <h2 class="jjn_adm_modal_title" id="jjn_adm_cat_modal_title">新增分类</h2>
+      <form id="jjn_adm_cat_form">
+        <label class="jjn_adm_field"><span>分类名称 *</span><input name="name" type="text" required maxlength="50" /></label>
+        <label class="jjn_adm_field"><span>图标(emoji 或 iconfont类名)</span><input name="icon" type="text" maxlength="50" placeholder="如 🍜 或 icon-meishi" /></label>
+        <label class="jjn_adm_field"><span>排序权重</span><input name="sort_order" type="number" value="99" /></label>
+        <div class="jjn_adm_modal_btns">
+          <button class="jjn_adm_btn" type="button" id="jjn_adm_cat_cancel">取消</button>
+          <button class="jjn_adm_btn jjn_adm_btn_add" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/jjn_admin_common.js"></script>
+  <script src="../js/jjn_admin_categories.js"></script>
+</body>
+</html>
