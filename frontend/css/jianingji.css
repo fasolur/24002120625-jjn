@@ -588,3 +588,500 @@ html, body {
   z-index: 50;
 }
 .jjn_back_top_show { opacity: 1; pointer-events: auto; }
+
+/* ============================================================
+   Search / 搜索 页面专用样式（2026-12-09 新增，按参考图 1:1）
+   结构：顶部返回 + 搜索框 → 搜索历史 → 搜索发现（双列） → 点评热点榜单
+   主色：红 #ff4d4d + 灰底 #f2f2f4
+   ============================================================ */
+
+.jjn_search_body { background: #f5f5f7; }
+
+/* 顶部：返回 + 搜索框（整行白底） */
+.jjn_search_header {
+  position: sticky; top: 0; z-index: 110;
+  background: #fff;
+  padding: 10px 10px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid #f0f0f2;
+}
+.jjn_search_back {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: #222; text-decoration: none;
+  line-height: 1;
+}
+.jjn_search_box {
+  flex: 1;
+  display: flex; align-items: center;
+  background: #f2f2f4;
+  border-radius: 99px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid transparent;
+  transition: border-color .15s;
+}
+.jjn_search_box:focus-within { border-color: #ff4d4d; background: #fff; }
+.jjn_search_box_icon { color: #999; font-size: 13px; margin-right: 6px; }
+.jjn_search_box_input {
+  flex: 1; min-width: 0;
+  border: none; outline: none; background: transparent;
+  font-size: 13px; color: #333;
+}
+.jjn_search_box_input::placeholder { color: #bbb; }
+.jjn_search_box_cam { color: #666; margin: 0 6px; font-size: 14px; }
+.jjn_search_box_btn {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 14px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+.jjn_search_box_btn:active { background: #e03e3e; }
+
+/* 主体容器 */
+.jjn_search_main { padding: 0 12px 20px; }
+
+/* 通用分区（搜索历史 / 搜索发现） */
+.jjn_search_section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.jjn_search_section_head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.jjn_search_section_title {
+  font-size: 14px; font-weight: 700; color: #222;
+}
+.jjn_search_section_clear {
+  font-size: 12px; color: #999; cursor: pointer;
+}
+.jjn_search_section_clear:active { color: #ff4d4d; }
+.jjn_search_section_more {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px; color: #999; cursor: pointer;
+  transition: color .15s;
+}
+.jjn_search_section_more:active { color: #ff4d4d; }
+.jjn_search_section_refresh {
+  display: inline-block;
+  animation: jjn_spin_once .5s ease-out;
+}
+@keyframes jjn_spin_once {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 搜索历史 tag 云 */
+.jjn_search_tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.jjn_search_tag {
+  font-size: 12px; color: #333;
+  background: #f4f4f6;
+  padding: 6px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.jjn_search_tag:active { background: #ffeae6; color: #ff4d4d; }
+
+/* 搜索发现：双列关键词（参考图每列独立左对齐，整体 grid 2 列） */
+.jjn_search_discover {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 10px;
+  column-gap: 12px;
+}
+.jjn_search_discover li {
+  font-size: 13px; color: #333;
+  line-height: 1.35;
+  cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: color .15s;
+}
+.jjn_search_discover li:active { color: #ff4d4d; }
+
+/* 点评热点榜单（独立卡片，上方带浅红渐变头部） */
+.jjn_search_hot {
+  background: linear-gradient(180deg, #fff3ef 0%, #ffffff 38px);
+  border-radius: 10px;
+  margin-top: 12px;
+  padding: 2px 14px 10px;
+}
+.jjn_search_hot_head {
+  display: flex; align-items: center; gap: 4px;
+  padding: 10px 4px 6px;
+}
+.jjn_search_hot_flame { font-size: 16px; }
+.jjn_search_hot_title {
+  font-size: 15px; font-weight: 800; color: #222;
+  letter-spacing: .5px;
+}
+.jjn_search_hot_list { list-style: none; }
+.jjn_search_hot_list li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #f5f5f7;
+  cursor: pointer;
+  transition: background .15s;
+}
+.jjn_search_hot_list li:last-child { border-bottom: none; }
+.jjn_search_hot_list li:active { background: #fafafa; }
+
+/* 序号 */
+.jjn_search_hot_rank {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  color: #999;
+  background: transparent;
+}
+.jjn_search_hot_list li:nth-child(1) .jjn_search_hot_rank { color: #ff4d4d; font-size: 16px; }
+.jjn_search_hot_list li:nth-child(2) .jjn_search_hot_rank { color: #ff8a3c; font-size: 15px; }
+.jjn_search_hot_list li:nth-child(3) .jjn_search_hot_rank { color: #ffc340; font-size: 14px; }
+
+/* 榜单主体 */
+.jjn_search_hot_body {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+}
+.jjn_search_hot_text {
+  flex: 1; min-width: 0;
+  font-size: 14px; color: #222; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jjn_search_hot_meta {
+  font-size: 12px; color: #b0b0b4;
+  flex-shrink: 0;
+}
+
+/* 已搜索「高亮」（搜索历史 + 发现）提示小胶囊（可选） */
+.jjn_search_hint_badge {
+  display: inline-block;
+  font-size: 10px; color: #ff4d4d;
+  background: #ffeae6;
+  padding: 0 5px;
+  border-radius: 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+/* 搜索遮罩（用于轻量搜索结果弹层，预留） */
+.jjn_search_mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 200;
+}
+
+/* 滚动到首条置顶区域（滚动监听时高亮第一条榜单） */
+.jjn_search_hot_list li.jjn_search_hot_hover .jjn_search_hot_text { color: #ff4d4d; }
+
+/* ============================================================
+   Login / Register 登录注册 页面专用样式（2026-12-09 新增，按参考图 1:1）
+   登录页：一键登录 + 微信登录 + 协议勾选
+   注册页：手机号 + 验证码 + 密码登录切换 + 协议勾选
+   主色：品牌橙 #ff6a3d，背景纯白
+   ============================================================ */
+
+/* 登录/注册页面 body：纯白背景 + 最大宽 750 居中 */
+.jjn_login_body {
+  max-width: 750px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 主体容器：flex:1 撑满中间，配合页脚固定底部 */
+.jjn_login_main {
+  flex: 1;
+  padding: 12px 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部栏（关闭 X 或返回箭头 左 + 链接 右） */
+.jjn_login_topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 4px 8px;
+  margin-bottom: 24px;
+}
+.jjn_login_close {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  color: #222; text-decoration: none;
+  border-radius: 50%;
+  transition: background .15s;
+}
+.jjn_login_close:active { background: #f2f2f4; }
+.jjn_login_setting {
+  font-size: 14px; color: #555;
+  text-decoration: none;
+  padding: 6px 4px;
+}
+
+/* ===== 登录页专用 ===== */
+.jjn_login_brand {
+  text-align: center;
+  margin-top: 28px;
+  margin-bottom: 36px;
+}
+.jjn_login_logo {
+  width: 72px; height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  animation: jjn_logo_fadein .5s ease-out both;
+}
+@keyframes jjn_logo_fadein {
+  from { transform: scale(.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.jjn_login_title {
+  font-size: 30px; font-weight: 800;
+  color: #222; letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.jjn_login_slogan {
+  font-size: 14px; color: #999; letter-spacing: 4px;
+}
+
+/* 手机号展示 */
+.jjn_login_phone {
+  text-align: center;
+  font-size: 26px; font-weight: 700;
+  color: #222;
+  margin-bottom: 6px;
+  animation: jjn_fadein_up .5s ease-out .15s both;
+}
+.jjn_login_phone_hint {
+  text-align: center;
+  font-size: 12px; color: #b0b0b4;
+  margin-bottom: 36px;
+  animation: jjn_fadein_up .5s ease-out .15s both;
+}
+@keyframes jjn_fadein_up {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== 通用按钮 ===== */
+.jjn_btn_block {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 24px;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  transition: transform .1s, opacity .15s, background .15s;
+  margin-bottom: 14px;
+}
+.jjn_btn_block:active { transform: scale(.98); }
+
+/* 主按钮（一键登录 / 获取验证码）：品牌橙渐变 */
+.jjn_btn_primary {
+  background: linear-gradient(135deg, #ff7b4f 0%, #ff6a3d 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 106, 61, .28);
+  animation: jjn_fadein_up .5s ease-out .25s both;
+}
+.jjn_btn_primary:active { background: linear-gradient(135deg, #f06a40, #e85a2c); }
+.jjn_btn_primary.jjn_btn_disabled {
+  background: #f2f2f4 !important;
+  color: #c0c0c4 !important;
+  box-shadow: none;
+  transform: none !important;
+  cursor: not-allowed;
+}
+
+/* 微信登录按钮：白底灰边 */
+.jjn_btn_wechat {
+  background: #fff;
+  color: #333;
+  border: 1px solid #e5e5e7;
+  animation: jjn_fadein_up .5s ease-out .35s both;
+}
+.jjn_btn_wechat:active { background: #fafafa; }
+
+/* ===== 协议勾选 ===== */
+.jjn_login_agree {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: auto;
+  padding: 12px 2px 0;
+  cursor: pointer;
+  font-size: 12px; color: #999;
+  animation: jjn_fadein_up .5s ease-out .45s both;
+}
+.jjn_login_agree input[type="checkbox"] { display: none; }
+.jjn_login_check {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1px solid #d0d0d4;
+  background: #fff;
+  position: relative;
+  transition: background .15s, border-color .15s;
+}
+.jjn_login_agree input[type="checkbox"]:checked + .jjn_login_check {
+  background: #ff6a3d;
+  border-color: #ff6a3d;
+}
+.jjn_login_agree input[type="checkbox"]:checked + .jjn_login_check::after {
+  content: '';
+  position: absolute;
+  left: 4px; top: 1px;
+  width: 5px; height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.jjn_login_agree_text {
+  line-height: 1.55;
+  flex: 1;
+}
+.jjn_login_agree_text a {
+  color: #ff6a3d;
+  text-decoration: none;
+}
+.jjn_login_agree_text a:active { text-decoration: underline; }
+
+/* ===== 登录/注册 页脚 ===== */
+.jjn_login_footer {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+  padding: 14px 0 22px;
+  font-size: 13px; color: #aaa;
+}
+.jjn_login_footer_link {
+  color: #666; text-decoration: none;
+  transition: color .15s;
+}
+.jjn_login_footer_link:active { color: #ff6a3d; }
+.jjn_login_footer_divider { color: #d0d0d4; }
+
+/* ===== 注册页专用 ===== */
+.jjn_register_main { padding-top: 6px; }
+.jjn_register_title {
+  font-size: 26px; font-weight: 700;
+  color: #222;
+  margin-bottom: 36px;
+  animation: jjn_fadein_up .4s ease-out .05s both;
+}
+
+/* 表单行：country + input 水平排 */
+.jjn_form_row {
+  display: flex; align-items: center;
+  height: 46px;
+  animation: jjn_fadein_up .4s ease-out .15s both;
+}
+.jjn_form_country {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 15px; color: #333;
+  padding-right: 12px;
+  border-right: 1px solid #f0f0f2;
+  margin-right: 12px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.jjn_form_input {
+  flex: 1; min-width: 0;
+  border: none; outline: none;
+  font-size: 16px; color: #222;
+  background: transparent;
+  padding: 0;
+  height: 100%;
+}
+.jjn_form_input::placeholder { color: #c0c0c4; font-size: 15px; }
+.jjn_form_input[type="tel"] { letter-spacing: .5px; }
+.jjn_form_line {
+  height: 1px; background: #eaeaea;
+  margin-bottom: 22px;
+  animation: jjn_fadein_up .4s ease-out .15s both;
+}
+
+/* 获取验证码按钮（嵌在输入行右侧） */
+.jjn_code_btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: #ff6a3d;
+  font-size: 14px; font-weight: 600;
+  padding: 0 4px 0 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jjn_code_btn:active { opacity: .7; }
+.jjn_code_btn.jjn_code_countdown {
+  color: #b0b0b4;
+  font-weight: 400;
+  cursor: default;
+}
+
+/* 密码可见性切换按钮 */
+.jjn_pwd_toggle {
+  flex-shrink: 0;
+  background: transparent; border: none;
+  color: #b0b0b4;
+  padding: 0 4px;
+  cursor: pointer;
+  display: flex; align-items: center;
+}
+.jjn_pwd_toggle:active { color: #666; }
+
+/* 隐藏/显示切换 */
+.jjn_hide { display: none !important; }
+
+/* 注册页主按钮：上边距推远表单区 */
+.jjn_register_main .jjn_btn_primary {
+  margin-top: 8px;
+}
+
+/* 模式切换文字链接（密码登录 / 验证码登录） */
+.jjn_register_switch {
+  text-align: center;
+  display: block;
+  margin-top: 18px;
+  font-size: 14px; color: #555;
+  text-decoration: none;
+  cursor: pointer;
+}
+.jjn_register_switch:active { color: #ff6a3d; }
+
+/* ===== Toast 轻量提示 ===== */
+.jjn_toast {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(.9);
+  background: rgba(0,0,0,.78);
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  max-width: 260px;
+  text-align: center;
+  line-height: 1.5;
+}
+.jjn_toast.jjn_toast_show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
