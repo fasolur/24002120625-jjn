@@ -100,3 +100,48 @@
   - **商户区重做**：原来错误理解为"2 列瀑布流商户大图卡"，实际参考图是「榜单条（五常地锅炖）+ 免费试套餐卡 + 2 条用户点评帖」的社区内容流结构；前端改为 mock 渲染真实内容（因原 shop 表接口结构不匹配社区流）
   - **其他**：得金币条移到 header 内部白色区域（参考图位置），底部 TabBar "+" 按钮改红色
   - 文件改动：`frontend/index.html`（Banner/结构）、`frontend/css/jianingji.css`（整套重写）、`frontend/js/jjn_index.js`（金刚区 emoji + 社区流 mock）、`backend/scripts/fixCategoryForRef.js`（一次性 category 重排）
+
+---
+
+## 2026-12-09
+- **大模型**：Trae
+- **提示词全文**：
+> 接下来还原这个页面（附件 c3ce1bd2ad0cf3c3c1312f92583d008e_origin(1).jpg，大众点评风格的搜索页：顶部返回 + 搜索框、搜索发现双列、点评热点 12 条榜单 + 热度值）。
+- **产出与修改**：
+  - 新建 `frontend/search.html`：按参考图 1:1 还原，结构为 返回箭头 + 搜索框（含相机图标、搜索按钮） → 搜索历史（localStorage） → 搜索发现（2 列关键词） → 点评热点（浅红渐变头 + 12 条榜单，前 3 序号彩色大字体） → 返回顶部按钮 → 页脚
+  - 追加 `frontend/css/jianingji.css` 搜索页专用样式：`jjn_search_*` 前缀，含 `@keyframes jjn_spin_once` 动画（换一换 ⟳ 旋转）、scroll 下返回顶部淡入淡出、focus-within 搜索框高亮
+  - 新建 `frontend/js/jjn_search.js`：表单校验 + localStorage 搜索历史（去重，最多 10 条） + 搜索发现「换一换」（Fisher-Yates 随机） + 12 条参考图原文榜单渲染 + `scroll` 监听 + 返回顶部 + 轻量 Toast 提示
+  - 修改 `frontend/index.html`：search 入口去掉 `jjn_sk_link_disabled`，描述改为「按移动端截图 1:1 还原（搜索发现 + 点评热点 + 本地历史）」
+
+---
+
+## 2026-12-09（续）
+- **大模型**：Trae
+- **提示词全文**：
+> 登录页和注册页 是这两个吧 是的话就做这两个（附件两张参考图：第一张一键登录页 + 第二张手机号登录/注册页）
+- **产出与修改**：
+  - 新建 `frontend/login.html`：一键登录页（大众点评 logo + "发现好去处" slogan + 手机号展示 + 本机号码一键登录按钮 + 微信登录按钮 + 协议勾选 + 其他登录方式/登录遇到问题 页脚）
+  - 新建 `frontend/register.html`：手机号登录/注册页（返回箭头 + 标题 + 中国+86 + 手机号输入 + 验证码/密码 双模式切换 + 60s 倒计时 + 协议勾选 + Toast 轻提示）
+  - 追加 `frontend/css/jianingji.css` 登录注册页全套样式（`jjn_login_*` / `jjn_register_*` / `jjn_btn_*` / `jjn_form_*` 前缀，主色品牌橙 `#ff6a3d`，含 `@keyframes jjn_logo_fadein` / `jjn_fadein_up` 动画、自定义圆形勾选框、Toast）
+  - 新建 `frontend/js/jjn_login.js`：协议校验 + 一键登录/微信登录（调用 `/api/user/login`，token 存 localStorage，登录成功跳 home.html）
+  - 新建 `frontend/js/jjn_register.js`：手机号正则校验、验证码位数校验、密码长度校验、协议勾选校验、获取验证码 60s 倒计时、密码可见性切换、验证码登录/密码登录 双模式切换、统一 Toast、后端接口调用框架（`/api/user/register` + `/api/user/login` + `/api/user/send-code`，send-code 暂未实现时自动降级）
+  - 修改 `frontend/index.html`：login.html / register.html 两个入口去掉 `jjn_sk_link_disabled`，更新描述文案
+
+---
+
+## 2026-12-09（续 · 后端补全）
+- **大模型**：Trae
+- **提示词全文**：
+> 你做的这些符合规则 的话 就补上
+- **产出与修改**（后端 user 模块，配合刚才的登录注册页）：
+  - 安装依赖：`npm i bcrypt jsonwebtoken`（bcrypt 6.0.0 + jsonwebtoken）
+  - 新建 `backend/src/utils/jwt.js`：签发 + `jjn_auth` 中间件，固定 secret 7 天有效期
+  - 新建 `backend/src/controllers/user.js`：send-code / register / login（pwd/code/oneclick 三模式）/ me，统一剔除 `password_hash`，验证码存内存 5 分钟 + 60s 重发冷却
+  - 新建 `backend/src/routes/user.js`：挂载 4 个路由，`/api/user/me` 需 token
+  - 修改 `backend/src/routes/index.js`：追加 `jjn_userRouter`
+  - 新建 `backend/scripts/initUser.js`：建 `jjn_user` 表 + 插入 8 条真实业务测试用户（密码统一 123456，bcrypt 加密）
+  - 修改 `backend/src/config/db.js`：mysql2 连接加 `allowPublicKeyRetrieval: true` 兼容 MySQL 8 `caching_sha2_password`
+  - 验证：`/api/user/login`（pwd 123456）✅ 返回 token + user；`/api/user/send-code` ✅ 返回 0；`/api/user/login` oneclick ✅ 自动注册新用户
+  - 追加 `backend/jjn_interface.md`：接口 5-8（send-code / register / login / me）
+  - 追加 `backend/jjn_database.md`：jjn_user 建表 SQL + 8 条测试数据
+  - 追加本文件（jijianing_prompt.md）本条

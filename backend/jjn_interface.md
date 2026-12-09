@@ -123,3 +123,104 @@
   }
   ```
 - **修改时间**：2026-12-07
+
+## 5. 发送验证码（用户）
+- **接口路径**：`/api/user/send-code`
+- **HTTP 方法**：POST
+- **请求参数（JSON body）**：
+  | 字段 | 类型 | 必填 | 说明 |
+  |------|------|------|------|
+  | phone | string | ✅ | 11 位中国大陆手机号（正则 `/^1[3-9]\d{9}$/`） |
+- **请求示例**：
+  ```json
+  { "phone": "13800001001" }
+  ```
+- **响应格式**：
+  ```json
+  {
+    "code": 0,
+    "message": "验证码已发送",
+    "data": { "expireIn": 300 }
+  }
+  ```
+  > 验证码存服务端内存（进程重启清空），5 分钟有效，60s 内不可重发
+- **修改时间**：2026-12-09
+
+## 6. 注册（验证码注册）
+- **接口路径**：`/api/user/register`
+- **HTTP 方法**：POST
+- **请求参数（JSON body）**：
+  | 字段 | 类型 | 必填 | 说明 |
+  |------|------|------|------|
+  | phone | string | ✅ | 11 位手机号 |
+  | code | string | ✅ | 6 位验证码 |
+  | type | string | ✅ | 固定传 `code` |
+  | nickname | string | ❌ | 最长 20；不传则自动生成 `点评用户`+手机尾4 |
+- **请求示例**：
+  ```json
+  { "phone": "13800001099", "code": "123456", "type": "code" }
+  ```
+- **响应格式**：
+  ```json
+  {
+    "code": 0,
+    "message": "注册成功",
+    "data": {
+      "token": "eyJhbGciOiJIUzI1NiIs...",
+      "user": {
+        "id": 9,
+        "phone": "13800001099",
+        "nickname": "点评用户1099",
+        "avatar": "",
+        "bio": "",
+        "gender": "secret",
+        "review_count": 0,
+        "created_at": "2026-12-09T05:47:34.000Z",
+        "updated_at": "2026-12-09T05:47:34.000Z"
+      }
+    }
+  }
+  ```
+  > `user` 对象已剔除 `password_hash`
+- **修改时间**：2026-12-09
+
+## 7. 登录（密码 / 验证码 / 一键登录）
+- **接口路径**：`/api/user/login`
+- **HTTP 方法**：POST
+- **请求参数（JSON body）**：
+  | 字段 | 类型 | 必填 | 说明 |
+  |------|------|------|------|
+  | phone | string | ✅ | 11 位手机号 |
+  | type | string | ✅ | `pwd` 密码登录 / `code` 验证码登录 / `oneclick` 一键登录 |
+  | password | string | pwd 必填 | 6-20 位明文密码 |
+  | code | string | code 必填 | 6 位验证码 |
+- **请求示例（密码登录）**：
+  ```json
+  { "phone": "13800001001", "password": "123456", "type": "pwd" }
+  ```
+- **请求示例（一键登录 / 自动注册）**：
+  ```json
+  { "phone": "18033233323", "type": "oneclick" }
+  ```
+- **响应格式**（成功）：与注册接口一致，返回 `token` + `user` 对象
+- **失败响应示例**：
+  ```json
+  { "code": 1, "message": "密码错误", "data": null }
+  ```
+  常见错误码：`code=1` 参数/业务错误、`code=2` 重发冷却中
+- **修改时间**：2026-12-09
+
+## 8. 获取当前用户信息（需 token）
+- **接口路径**：`/api/user/me`
+- **HTTP 方法**：GET
+- **鉴权**：请求头 `Authorization: Bearer <token>`，未登录返回 HTTP 401 + `{"code":401,...}`
+- **请求示例**：
+  ```
+  GET http://localhost:8625/api/user/me
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+  ```
+- **响应格式**：
+  ```json
+  { "code": 0, "message": "ok", "data": { "user": { "id": 1, ... } } }
+  ```
+- **修改时间**：2026-12-09

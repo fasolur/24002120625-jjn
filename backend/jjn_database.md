@@ -104,3 +104,43 @@ UPDATE jjn_category SET name='电影演出', icon='🎬', sort_order=10 WHERE id
 ```
 - 执行时间：2026-12-07
 - 执行脚本：`backend/scripts/fixCategoryForRef.js`
+
+## 6. 用户表 jjn_user（8 条测试数据，密码统一 123456 / bcrypt 加密）
+```sql
+CREATE TABLE IF NOT EXISTS jjn_user (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  phone VARCHAR(20) NOT NULL UNIQUE COMMENT '手机号',
+  nickname VARCHAR(50) NOT NULL COMMENT '昵称',
+  password_hash VARCHAR(255) DEFAULT NULL COMMENT 'bcrypt 密码哈希（可空=验证码注册未设密码）',
+  avatar VARCHAR(255) DEFAULT '' COMMENT '头像',
+  bio VARCHAR(140) DEFAULT '' COMMENT '个性签名',
+  gender ENUM('secret','male','female') DEFAULT 'secret',
+  review_count INT DEFAULT 0 COMMENT '点评数',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_phone (phone)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 测试数据：password_hash 由后端脚本 bcrypt.hashSync('123456', 10) 生成；
+-- 仅凭本 SQL 重建数据库时，密码字段可置空（走验证码登录），或用原脚本重新插入。
+
+INSERT INTO jjn_user (phone, nickname, password_hash, avatar, bio, gender, review_count) VALUES
+('13800001001','大连老饕',   '$2b$10$...','','爱吃海鲜的大连本地人','male',   17),
+('13800001002','星海漫步者', '$2b$10$...','','周末去星海公园散步',   'female',  5),
+('13800001003','吃货小王',   '$2b$10$...','','吃遍大连是人生目标',   'male',   12),
+('13800001004','东港夜景控', '$2b$10$...','','东港水城夜景太美啦',   'female',  8),
+('13800001005','韩餐爱好者', '$2b$10$...','','爱吃部队锅和烤肉',     'male',    3),
+('13800001006','大学城妹子', '$2b$10$...','','东软学生日常打卡',     'female', 19),
+('13800001007','IT 宅男',    '$2b$10$...','','加班也要吃好',         'male',   11),
+('13800001008','新晋宝妈',   '$2b$10$...','','带娃也要品质生活',     'female',  2);
+```
+- 执行时间：2026-12-09
+- 执行脚本：`backend/scripts/initUser.js`（会自动 bcrypt 密码）
+
+## 7. 本次变更附带：连接池增加 allowPublicKeyRetrieval
+MySQL 8 默认 `caching_sha2_password`，mysql2 连接需开启 RSA 公钥检索（仅本地开发）：
+```js
+// backend/src/config/db.js
+allowPublicKeyRetrieval: true
+```
+- 修改时间：2026-12-09
