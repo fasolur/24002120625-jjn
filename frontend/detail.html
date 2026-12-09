@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 大众点评店铺详情页（按参考图 1:1 还原）
+  ★ URL 传参：detail.html?id=1（URLSearchParams 解析，调 /api/shop/detail?id=xxx）
+  ★ 结构：头图（暗红底+金色内框+黄泥川品牌卡+底部3缩略卡+视频/相册+黄色播放钮）
+         → 店铺卡（左侧圆形必吃榜铜印 + 店名 + 红星评分 + 口味/环境/服务 + 右侧chips
+                  + 标签行 + 营业行 + 收录chips + 地址 + 打车/电话 + 距离）
+         → 排队行（独立行：紫icon + 当前暂未排队）
+         → Tab（优惠 / 推荐菜 / 评价(7674)，吸顶）
+         → 到店套餐双列卡片（招牌推荐角标 + 价格划线 + 抢购 + 共省/半年售）
+         → 底部固定操作栏（收藏/打卡/写评价橙色胶囊）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>店铺详情 · 大众点评（模仿）</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+  <link rel="stylesheet" href="fonts/iconfont.css" />
+</head>
+
+<body class="jjn_body jjn_detail_body">
+
+  <!-- ========== 头图区（暗红 + 金框） ========== -->
+  <section class="jjn_detail_hero" id="jjn_detail_hero">
+    <!-- 顶部：返回 + 右上功能图标 -->
+    <div class="jjn_detail_hero_top">
+      <a class="jjn_list_back" href="search.html" aria-label="返回">‹</a>
+      <span class="jjn_detail_hero_tools">
+        <span class="jjn_detail_hero_icn" title="搜索">🔍</span>
+        <span class="jjn_detail_hero_icn" title="收藏">☆</span>
+        <span class="jjn_detail_hero_icn" title="分享">↗</span>
+        <span class="jjn_detail_hero_icn" title="更多">⋯<i class="jjn_detail_hero_dot">1</i></span>
+      </span>
+    </div>
+
+    <!-- 黄色播放钮（右上） -->
+    <button class="jjn_detail_hero_play" type="button" aria-label="播放">▶</button>
+
+    <!-- 中央品牌卡：黄泥川 非物质文化遗产 -->
+    <div class="jjn_detail_brand" id="jjn_detail_brand">
+      <div class="jjn_detail_brand_badges"><span>必吃榜</span><span>上榜餐厅</span><span>羊汤</span></div>
+      <div class="jjn_detail_brand_name" id="jjn_detail_brand_name">黄泥川</div>
+      <div class="jjn_detail_brand_sub">非物质文化遗产</div>
+      <div class="jjn_detail_brand_marks"><span>✦</span><span>羊</span><span>✦</span></div>
+    </div>
+
+    <!-- 底部：3 缩略卡 + 视频/相册 -->
+    <div class="jjn_detail_hero_bottom">
+      <div class="jjn_detail_hero_thumbs" id="jjn_detail_hero_thumbs">
+        <div class="jjn_detail_hero_thumb jjn_detail_hero_thumb_active" data-emoji="🍲"><span>🍲</span><i>主打</i></div>
+        <div class="jjn_detail_hero_thumb" data-emoji="🍖"><span>🍖</span><i>烤羊</i></div>
+        <div class="jjn_detail_hero_thumb" data-emoji="🥣"><span>🥣</span><i>羊汤</i></div>
+      </div>
+      <div class="jjn_detail_hero_btns">
+        <button class="jjn_detail_hero_btn" type="button">▶ 视频</button>
+        <button class="jjn_detail_hero_btn" type="button">🖼️ 相册</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 店铺信息卡 ========== -->
+  <section class="jjn_detail_shop">
+    <!-- 行1：左圆形必吃榜印章 + 右店名 -->
+    <div class="jjn_detail_title_row">
+      <div class="jjn_detail_seal">
+        <span class="jjn_detail_seal_logo">👥</span>
+        <span class="jjn_detail_seal_t1">大众点评</span>
+        <span class="jjn_detail_seal_t2">必吃榜</span>
+        <span class="jjn_detail_seal_t3">2026</span>
+      </div>
+      <h1 class="jjn_detail_name" id="jjn_detail_name">黄泥川·旅顺羊肉汤·大连地方菜（黄泥川店）<i class="jjn_detail_crown">👑</i></h1>
+    </div>
+
+    <!-- 行2：红星 + 4.8 + 7674条 + ¥75/人 -->
+    <div class="jjn_detail_score_row">
+      <span class="jjn_detail_stars" id="jjn_detail_stars">★★★★★</span>
+      <span class="jjn_detail_rating" id="jjn_detail_rating">4.8</span>
+      <span class="jjn_detail_reviews" id="jjn_detail_reviews">7674条 ›</span>
+      <span class="jjn_detail_price" id="jjn_detail_price"><b>¥75</b>/人</span>
+    </div>
+
+    <!-- 行3：口味/环境/服务 + 右侧chips -->
+    <div class="jjn_detail_dim_row">
+      <span class="jjn_detail_dim" id="jjn_detail_dim">
+        <span>口味 4.8</span><span>环境 4.7</span><span>服务 4.8</span>
+      </span>
+      <span class="jjn_detail_dim_chips" id="jjn_detail_dim_chips">
+        <span class="jjn_detail_chip">农家菜</span>
+        <span class="jjn_detail_chip">高新园区</span>
+      </span>
+    </div>
+
+    <!-- 行4：标签行 -->
+    <div class="jjn_detail_tags" id="jjn_detail_tags">
+      <span class="jjn_detail_tag">必吃榜</span>
+      <span class="jjn_detail_tag jjn_detail_tag_arrow">2026年上榜餐厅 ›</span>
+      <span class="jjn_detail_tag">王牌菜</span>
+      <span class="jjn_detail_tag jjn_detail_tag_arrow">大连烤羊腿·第9名 ›</span>
+    </div>
+
+    <!-- 行5：营业 -->
+    <div class="jjn_detail_meta_row">
+      <span class="jjn_detail_meta_label jjn_detail_label_green">营业中</span>
+      <span class="jjn_detail_meta_value" id="jjn_detail_hours">10:30-21:30</span>
+      <a class="jjn_detail_meta_more" href="#">详情 ›</a>
+    </div>
+
+    <!-- 行6：收录 chips -->
+    <div class="jjn_detail_fac_chips" id="jjn_detail_fac_chips">
+      <span class="jjn_detail_chip">收录12年</span>
+      <span class="jjn_detail_chip">免费停车</span>
+      <span class="jjn_detail_chip">有包间</span>
+      <span class="jjn_detail_chip">7-10人桌</span>
+    </div>
+
+    <!-- 行7：地址 + 打车/电话 -->
+    <div class="jjn_detail_addr_row">
+      <div class="jjn_detail_addr" id="jjn_detail_address">旅顺口区黄泥川村旅顺南路地铁12号线黄泥川站对面（中山、沙河口均有分店）›</div>
+      <div class="jjn_detail_tolls">
+        <button class="jjn_detail_toll" type="button"><i class="iconfont icon-dache"></i><i>打车</i></button>
+        <button class="jjn_detail_toll" type="button">📞<i>电话</i></button>
+      </div>
+    </div>
+
+    <!-- 行8：距离 -->
+    <div class="jjn_detail_walk" id="jjn_detail_walk">距您步行950m,需要13分钟</div>
+  </section>
+
+  <!-- ========== 排队行（独立行） ========== -->
+  <section class="jjn_detail_queue">
+    <span class="jjn_detail_queue_icn">🟣</span>
+    <span class="jjn_detail_queue_txt">排队</span>
+    <span class="jjn_detail_queue_right">当前暂未排队 ›</span>
+  </section>
+
+  <!-- ========== Tab（吸顶） ========== -->
+  <nav class="jjn_detail_tabs">
+    <span class="jjn_detail_tab jjn_detail_tab_active" data-tab="offer">优惠</span>
+    <span class="jjn_detail_tab" data-tab="dish">推荐菜</span>
+    <span class="jjn_detail_tab" data-tab="review">评价<span class="jjn_detail_tab_sub" id="jjn_detail_review_count">(7674)</span></span>
+  </nav>
+
+  <!-- ========== Tab 内容区 ========== -->
+  <main class="jjn_detail_main">
+
+    <!-- Tab: 优惠（到店套餐，双列） -->
+    <section class="jjn_detail_pane" data-pane="offer">
+      <div class="jjn_detail_section_head">
+        <span class="jjn_detail_section_title">到店套餐</span>
+        <span class="jjn_detail_section_opt">
+          <span class="jjn_detail_opt_item">✓ 随时退</span>
+          <span class="jjn_detail_opt_item">✓ 过期退</span>
+        </span>
+      </div>
+      <div id="jjn_detail_dishes" class="jjn_detail_dishes"><!-- JS 渲染双列套餐卡 --></div>
+    </section>
+
+    <!-- Tab: 推荐菜 -->
+    <section class="jjn_detail_pane jjn_detail_pane_hide" data-pane="dish">
+      <div class="jjn_detail_section_head">
+        <span class="jjn_detail_section_title">推荐菜</span>
+      </div>
+      <div class="jjn_detail_recommend" id="jjn_detail_recommend"><!-- JS 渲染 --></div>
+    </section>
+
+    <!-- Tab: 评价 -->
+    <section class="jjn_detail_pane jjn_detail_pane_hide" data-pane="review">
+      <div class="jjn_detail_section_head">
+        <span class="jjn_detail_section_title">用户评价</span>
+      </div>
+      <div class="jjn_detail_review_list" id="jjn_detail_review_list"><!-- JS 渲染 --></div>
+    </section>
+
+  </main>
+
+  <!-- ========== 底部固定操作栏 ========== -->
+  <nav class="jjn_detail_bottom">
+    <a class="jjn_detail_bottom_item" href="#" id="jjn_detail_bottom_fav">
+      <span class="jjn_detail_bottom_icn">☆</span>
+      <span>收藏</span>
+    </a>
+    <a class="jjn_detail_bottom_item" href="#" id="jjn_detail_bottom_check">
+      <span class="jjn_detail_bottom_icn">📍</span>
+      <span>打卡</span>
+    </a>
+    <button class="jjn_detail_bottom_btn" type="button">✏️ 写评价</button>
+  </nav>
+
+  <!-- 返回顶部 -->
+  <div id="jjn_back_top" class="jjn_back_top" title="返回顶部">↑</div>
+
+  <!-- 加载遮罩 -->
+  <div id="jjn_detail_mask" class="jjn_detail_mask">
+    <div class="jjn_detail_mask_box">
+      <div class="jjn_detail_mask_spinner"></div>
+      <div class="jjn_detail_mask_text">加载中...</div>
+    </div>
+  </div>
+
+  <script src="js/jjn_detail.js"></script>
+</body>
+</html>

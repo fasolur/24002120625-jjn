@@ -2020,4 +2020,16 @@ html, body {
 }
 .jjn_sp_empty_text { font-size: 13px; color: #999; }
 
+/* ===== iconfont 自定义图标（本地字体，无 CDN）===== */
+.jjn_knav_icon .iconfont {
+  font-size: 26px;
+  line-height: 1;
+  color: #ff4d2d;
+}
+.jjn_detail_toll .iconfont {
+  font-size: 18px;
+  line-height: 1;
+  color: #333;
+}
+
 

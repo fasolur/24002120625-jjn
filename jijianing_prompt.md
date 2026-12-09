@@ -206,3 +206,14 @@
   - CSS 追加分页控件（.jjn_list_pager_*）与搜索结果页（.jjn_sp_*）样式
   - index.html 骨架页：启用 list.html 入口，search.html 描述改回"搜索结果页"
   - 验证：list.html / search.html / jjn_listpage.js 均 200；分页接口 page=2&size=6 返回第7-8条 ✓
+
+## 2026-12-09（六）补齐 iconfont 自定义图标使用（≥3 处要求）
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 按既定顺序执行第③步：iconfont 使用不少于 3 处（字体文件早已本地化，但页面此前全用 emoji）。
+- **产出与修改**：
+  - home.html / detail.html：head 追加本地 `fonts/iconfont.css` 引用
+  - jjn_home.js：新增「分类名 → iconfont 类名」映射（icon-meishi / xiuxianyule / a-jiudianminsu-jian / building / waimai / quanbufuwu-active / anmo / dianying），金刚区 8 个分类渲染为 iconfont 图标，无映射的分类（医疗口腔/丽人美发）回退 emoji；数据库不动
+  - detail.html：打车按钮 emoji 🚗 替换为 `icon-dache` 图标
+  - jianingji.css：追加 `.jjn_knav_icon .iconfont`（26px 品牌红）与 `.jjn_detail_toll .iconfont`（18px）样式
+  - 共 9 处 iconfont 使用（首页金刚区 8 + 详情页打车 1），满足 ≥3 处要求

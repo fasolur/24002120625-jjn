@@ -13,13 +13,27 @@
     return fetch(url).then(function (r) { return r.json(); });
   }
 
-  /* ===== 金刚区（emoji，按参考图顺序 2 行 5+5）===== */
+  /* ===== 金刚区（iconfont 自定义图标优先，无映射的分类回退 emoji；按参考图顺序 2 行 5+5）===== */
+  var jjn_icon_map = {
+    '美食':     'icon-meishi',
+    '休闲玩乐': 'icon-xiuxianyule',
+    '酒店民宿': 'icon-a-jiudianminsu-jian',
+    '景点游玩': 'icon-building',
+    '美团外卖': 'icon-waimai',
+    '特价团':   'icon-quanbufuwu-active',
+    '按摩足疗': 'icon-anmo',
+    '电影演出': 'icon-dianying'
+  };
   function jjn_renderCategory(list) {
     console.log('[category]', list);
     var html = '';
     list.forEach(function (c) {
+      var iconCls = jjn_icon_map[c.name];
+      var iconHtml = iconCls
+        ? '<i class="iconfont ' + iconCls + '"></i>'
+        : (c.icon || '📌');
       html += '<div class="jjn_knav_item" data-id="' + c.id + '">'
-            + '<div class="jjn_knav_icon">' + (c.icon || '📌') + '</div>'
+            + '<div class="jjn_knav_icon">' + iconHtml + '</div>'
             + '<div class="jjn_knav_label">' + c.name + '</div>'
             + '</div>';
     });
