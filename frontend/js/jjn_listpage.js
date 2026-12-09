@@ -195,6 +195,7 @@
       var rankCls = rank === 1 ? '' : (rank === 2 ? ' jjn_rank_2' : (rank === 3 ? ' jjn_rank_3' : ' jjn_rank_other'));
       var rankText = rank < 10 ? ('TOP 0' + rank) : ('TOP ' + rank);
       var emoji = emojiFor(shop.name);
+      var imgSrc = 'images/jjn_shop' + (shop.id < 10 ? '0' + shop.id : shop.id) + '.jpg';
       var coverBg = 'jjn_list_card_cover_bg' + ((rank - 1) % 5 + 1);
       var rating = Number(shop.rating || 0).toFixed(1);
       var price = Number(shop.avg_price || 0);
@@ -205,7 +206,9 @@
       card.innerHTML =
         '<div class="jjn_list_card_rank' + rankCls + '">' + rankText + '</div>' +
         '<div class="jjn_list_card_left">' +
-          '<div class="jjn_list_card_cover ' + coverBg + '">' + emoji + '</div>' +
+          '<div class="jjn_list_card_cover ' + coverBg + '">' +
+            '<img class="jjn_cover_img" src="' + imgSrc + '" onerror="this.remove()" alt="">' + emoji +
+          '</div>' +
         '</div>' +
         '<div class="jjn_list_card_body">' +
           '<div class="jjn_list_card_title">' + escapeHtml(shop.name) + '</div>' +

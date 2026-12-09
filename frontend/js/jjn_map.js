@@ -36,7 +36,10 @@
       var card = document.createElement('div');
       card.className = 'jjn_map_card';
       card.innerHTML =
-        '<div class="jjn_map_card_cover">🍲<i class="jjn_map_card_must">必吃榜</i></div>' +
+        '<div class="jjn_map_card_cover">' +
+          '<img class="jjn_cover_img" src="images/jjn_shop' + (s.id < 10 ? '0' + s.id : s.id) + '.jpg" onerror="this.remove()" alt="">🍲' +
+          '<i class="jjn_map_card_must">必吃榜</i>' +
+        '</div>' +
         '<div class="jjn_map_card_body">' +
           '<div class="jjn_map_card_title">' + escapeHtml(s.name) + '</div>' +
           '<div class="jjn_map_card_row">' +

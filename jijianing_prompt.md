@@ -245,3 +245,12 @@
   - index.html 骨架页追加三个入口
   - 浏览器实测：checkin 5/5 PASS（单选切换/搜索过滤/打卡toast均工作）；map 3/4（蓝点FAIL为检测误读，截图肉眼可见）；message 4/5
   - 修复：line 308 旧首页 tabbar 颜色 #ff4d4d 优先级覆盖新样式 → 统一为品牌橙 #ff4d1f；定位点放大至 22px
+
+## 2026-12-09（九）图片素材自动接入改造（按约定文件名即放即生效）
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 用户询问需要找哪些图片素材、图片命名有没有要求。
+- **产出与修改**：
+  - 代码改造为「图片优先 + 缺图回退」：榜单卡/搜索结果卡/地图抽屉卡自动尝试 `images/jjn_shop{id}.jpg`（id 补零两位），detail.html 头图尝试 `jjn_shop01_hero.jpg`、三缩略图尝试 `jjn_shop01_thumb1~3.jpg`、套餐卡尝试 `jjn_shop01_dish1/2.jpg`；全部 `onerror=this.remove()`，缺图时 emoji+渐变兜底不受影响
+  - jianingji.css 追加 .jjn_cover_img / .jjn_detail_hero_img 图片层样式（object-fit:cover，z-index 高于 emoji 低于角标）
+  - frontend/images/ 目录已创建，素材放入后无需改任何代码

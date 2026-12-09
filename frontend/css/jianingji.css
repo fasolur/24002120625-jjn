@@ -2881,4 +2881,27 @@ html, body {
   font-weight: 700;
 }
 
+/* ===== 本地图片自动接入层（缺图 onerror 移除，回退 emoji/渐变） ===== */
+.jjn_list_card_cover { position: relative; }
+.jjn_map_card_cover,
+.jjn_detail_dish_cover,
+.jjn_detail_hero_thumb { position: relative; }
+.jjn_cover_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  z-index: 1;
+}
+.jjn_detail_hero_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
 

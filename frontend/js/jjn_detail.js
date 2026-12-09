@@ -170,7 +170,7 @@
     if (reviewCntEl) reviewCntEl.textContent = '(' + (s.review_count || 0) + ')';
 
     /* 套餐双列卡 */
-    renderDishes(s.dishes || DEFAULT_MOCK.dishes);
+    renderDishes(s.dishes || DEFAULT_MOCK.dishes, s.id);
     renderRecommend();
     loadReviews(s.id);
   }
@@ -201,9 +201,10 @@
   }
 
   /* ========== 双列套餐卡 ========== */
-  function renderDishes(dishes) {
+  function renderDishes(dishes, shopId) {
     dishBox.innerHTML = '';
     var covers = ['🍲', '🍖', '🥣', '🥘'];
+    var pad = (shopId < 10 ? '0' : '') + (shopId || 1);
     dishes.forEach(function (d, idx) {
       var label = idx === 0 ? '招牌推荐' : '甄选套餐';
       var save = d.save || ('共省' + Math.round((d.old_price - d.price) * 100) / 100 + '元');
@@ -213,6 +214,7 @@
       wrap.className = 'jjn_detail_dish';
       wrap.innerHTML =
         '<div class="jjn_detail_dish_cover">' +
+          '<img class="jjn_cover_img" src="images/jjn_shop' + pad + '_dish' + (idx + 1) + '.jpg" onerror="this.remove()" alt="">' +
           covers[idx % covers.length] +
           '<span class="jjn_detail_dish_cover_label">' + label + '</span>' +
           '<span class="jjn_detail_dish_cover_txt">下单立减<br>超值套餐</span>' +
