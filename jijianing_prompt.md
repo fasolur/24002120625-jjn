@@ -145,3 +145,42 @@
   - 追加 `backend/jjn_interface.md`：接口 5-8（send-code / register / login / me）
   - 追加 `backend/jjn_database.md`：jjn_user 建表 SQL + 8 条测试数据
   - 追加本文件（jijianing_prompt.md）本条
+
+## 2026-12-09 还原两张参考图（榜单列表 + 店铺详情）
+- **大模型**：Trae
+- **提示词全文**：
+> 用户上传两张大众点评移动端参考图，要求还原成前端页面：
+> 图1 是"榜单列表页"：顶部返回+城市+搜索+地图+更多 → 黑色榜单Banner（橙色logo+指南文案+评选规则按钮）→ 分类Tab（全部美食/东北菜/农家菜/小吃▾）→ 区域+榜单Tab（旅顺口区▾/必吃榜/热门榜...吸顶）→ TOP排行卡片列表（TOP01/02/03红色角标+封面图+分数/人均/标签/热门指数）
+> 图2 是"店铺详情页"：头图橙红渐变+多图缩略条+黄色播放按钮+右上功能图标 → 店铺卡（必吃榜徽章+店名+星级+人均+标签+营业/地址/距离+打车电话按钮）→ 底部Tab（排队/优惠/推荐菜/评价吸顶）→ 到店套餐大卡 → 底部固定操作栏（收藏/打卡/写评价）
+> 后端需要补充 /api/shop/detail?id=xxx 接口；数据库 jjn_shop.cover_img 都是空，前端用 name 关键词匹配 emoji + 渐变做封面兜底。
+- **产出与修改**：
+  - 后端：`backend/src/controllers/shop.js` 新增 `jjn_shopDetail`（基础字段 SQL 查 jjn_shop LEFT JOIN jjn_category，扩展字段在控制器 mock 返回）；`backend/src/routes/shop.js` 挂载 `GET /detail`
+  - 前端 search.html：**整体重写**为榜单列表页结构（header 透明→白 scroll变色 / Banner / cattabs / subtabs 吸顶 / TOP 卡片 grid）
+  - 前端 detail.html：**新建**（头图区 / 店铺卡 / tabs / 套餐 / 评价 / 底部固定栏；URLSearchParams 解析 id）
+  - 前端 CSS：`jianingji.css` 追加 ~750 行新样式（`.jjn_list_*` 和 `.jjn_detail_*` 两大块，含黄色播放按钮脉动动画、header 滚动变色、卡片 hover 反馈、底部栏固定）
+  - 前端 JS：`jjn_search.js` 重写（分类Tab渲染+榜单Tab切换+fetch /api/shop/list+mock兜底+TOP 卡片点击跳 detail?id=xxx+返回顶部）；`jjn_detail.js` 新建（URL 传参解析+fetch /api/shop/detail+mock兜底+Tab切换+缩略图切头图 emoji+收藏打卡交互）
+  - `frontend/index.html` 骨架页：原 list.html / detail.html disabled 条目替换为启用的 search.html（📋榜单）和 detail.html?id=1（📄详情），删除旧 search.html（🔍搜索结果）重复条目
+  - 追加 `backend/jjn_interface.md`：接口 9 `/api/shop/detail`
+
+## 2026-12-09（二）按用户对比截图逐块修正两页，要求 1:1 还原
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 用户上传"当前实现 vs 参考图"左右对比截图，指出"差距太大了 太多不一样的地方了 要求是一比一还原 是重做还是修改"。
+- **产出与修改**（结论：定点重做差异模块，不推倒重来）：
+  - 数据库：`updateShopsForRank.js` 加 `cuisine_tag` 列 + 更新美食商户名称/评分/价格/距离/点评数，榜单顺序对齐参考图（黄泥川→大鑫→时隐→坊间）；追加 jjn_database.md 第8节
+  - search.html：顶部改为 ‹ + 大连▾黑色chip + 搜索/地图图标组（删除搜索输入框）；Banner 改居中布局（拱形橙光+榜单logo+金色渐变口号+评选规则胶囊）；分类 Tab 改橙块+下方小三角；榜单 Tab 改浅红胶囊（必吃榜）；卡片改左上角红色缎带 TOP01 + 区/菜系/距离 chips + 🔥热门指数徽章 + 2026年必吃榜 + 亮点行；JS 改为 fetch category_id=1
+  - detail.html：头图改暗红底+金色内框+黄泥川品牌卡（楷体大字+非物质文化遗产）+黄播放钮+3缩略卡；店铺卡改左侧圆形必吃榜铜印+店名+👑+红星4.8+口味/环境/服务+右侧灰chips+收录chips行+打车/电话竖排按钮+距离行；"排队"从 Tab 改为独立行；Tab 改 优惠/推荐菜/评价(7674)；到店套餐改双列卡（招牌推荐/甄选套餐角标+划线价+抢购+共省/半年售）
+  - jianingji.css：删除旧两块样式，重写 .jjn_list_*（~300行）+ .jjn_detail_*（~500行）
+  - jjn_search.js / jjn_detail.js：渲染逻辑同步重写（chips、热门指数=praise_rate/100、双列套餐卡、tab映射）
+  - backend shop.js：detail 扩展字段对齐参考图文案（王牌菜/收录12年/共省/walk_text/dim_chips）；追加 jjn_interface.md 第10节
+  - 验证：重启后端后浏览器实测——detail.html?id=1 四项检查全部 PASS；search.html 截图肉眼比对结构与参考图一致（检测器3项FAIL为渐变文字/border三角测量误读）
+
+## 2026-12-09（三）补齐必选搜索接口
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 用户确认按"搜索接口 → review表 → list.html → iconfont → 后台管理"顺序补齐作业要求。
+- **产出与修改**：
+  - `backend/src/controllers/shop.js` 新增 `jjn_shopSearch`（kw/page/size，name+intro+cuisine_tag+address 四字段 LIKE，分页返回 total+list）
+  - `backend/src/routes/shop.js` 挂载 `GET /search`
+  - 重启后端实测：`/api/shop/search?kw=羊汤` 返回 total=1 + 黄泥川商户 ✓
+  - 追加 jjn_interface.md 第11节

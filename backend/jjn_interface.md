@@ -224,3 +224,91 @@
   { "code": 0, "message": "ok", "data": { "user": { "id": 1, ... } } }
   ```
 - **修改时间**：2026-12-09
+
+## 9. 商户详情（店铺详情页调用）
+- **接口路径**：`/api/shop/detail`
+- **HTTP 方法**：GET
+- **请求参数**：`id`（必填，正整数，商户 ID）
+- **请求示例**：
+  ```
+  GET http://localhost:8625/api/shop/detail?id=1
+  ```
+- **响应格式**：
+  ```json
+  {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "id": 1,
+      "name": "黄泥川农家全羊旅顺",
+      "cover_img": "",
+      "rating": 4.8,
+      "avg_price": 128,
+      "address": "大连市旅顺口区黄泥川村",
+      "category_id": 1,
+      "category_name": "美食",
+      "review_count": 2013,
+      "distance": "3.0km",
+      "praise_rate": 96,
+      "intro": "旅顺老字号农家全羊，炭火现烤",
+      "business_hours": "10:30-21:30",
+      "facilities": ["免费停车", "有包间", "7-10人桌"],
+      "dishes": [
+        { "name": "招牌全羊", "price": 118, "old_price": 222, "sold": "半年售 4000+" }
+      ],
+      "tags": ["必吃榜", "2026年上榜餐厅", "王熠案", "大连烤羊腿·第9名"],
+      "rank_tag": "2026必吃榜",
+      "score": { "taste": 4.8, "env": 4.7, "service": 4.8 },
+      "phone": "0411-88888888",
+      "district": "旅顺口区",
+      "landmark": "地铁12号线黄泥川站",
+      "walk_minutes": 13
+    }
+  }
+  ```
+- **说明**：基础字段来自 `jjn_shop` 表 LEFT JOIN `jjn_category`，扩展字段（营业时间 / 推荐菜 / 标签 / 维度评分 / 电话 / 到达方式）在控制器中 mock 返回，便于前端详情页完整渲染；后续数据库加字段可直接替换。
+- **修改时间**：2026-12-09
+
+## 10. 商户详情（2026-12-09 二版：扩展字段对齐参考图文案）
+- **接口路径**：`/api/shop/detail`（GET，参数 `id`）
+- **响应 data 扩展字段变更**：
+  ```json
+  {
+    "facilities": ["收录12年", "免费停车", "有包间", "7-10人桌"],
+    "dishes": [
+      { "name": "【黄泥川非遗特色】暖锅", "price": 151.05, "old_price": 222, "save": "共省70.95元", "sold": "半年售4000+" },
+      { "name": "【黄泥川招牌】非遗全羊", "price": 299, "old_price": 400, "save": "共省101元", "sold": "半年售900+" }
+    ],
+    "tags": ["必吃榜", "2026年上榜餐厅", "王牌菜", "大连烤羊腿·第9名"],
+    "score": { "taste": 4.8, "env": 4.7, "service": 4.8 },
+    "walk_text": "距您步行950m,需要13分钟",
+    "dim_chips": ["农家菜", "高新园区"]
+  }
+  ```
+- **变更说明**：dishes 增加 `save`（共省文案）字段；`walk_minutes` 改为 `walk_text`；tags 中"王熠案"修正为"王牌菜"；facilities 增加"收录12年"；新增 `dim_chips`（评分行右侧灰 chips）。前端 detail.html 按这些字段渲染双列套餐卡。
+- **修改时间**：2026-12-09
+
+## 11. 商户搜索
+- **接口路径**：`/api/shop/search`
+- **HTTP 方法**：GET
+- **请求参数**：`kw`（必填，关键词）、`page`（默认1）、`size`（默认10，上限50）
+- **请求示例**：
+  ```
+  GET http://localhost:8625/api/shop/search?kw=羊汤&page=1
+  ```
+- **匹配范围**：name / intro / cuisine_tag / address 四字段 LIKE 模糊匹配
+- **响应格式**：
+  ```json
+  {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "total": 1,
+      "page": 1,
+      "size": 10,
+      "kw": "羊汤",
+      "list": [ { "id": 1, "name": "黄泥川·旅顺羊肉汤·大连地方菜（黄泥川店）", "rating": "4.8", ... } ]
+    }
+  }
+  ```
+- **修改时间**：2026-12-09
