@@ -254,3 +254,7 @@
   - 代码改造为「图片优先 + 缺图回退」：榜单卡/搜索结果卡/地图抽屉卡自动尝试 `images/jjn_shop{id}.jpg`（id 补零两位），detail.html 头图尝试 `jjn_shop01_hero.jpg`、三缩略图尝试 `jjn_shop01_thumb1~3.jpg`、套餐卡尝试 `jjn_shop01_dish1/2.jpg`；全部 `onerror=this.remove()`，缺图时 emoji+渐变兜底不受影响
   - jianingji.css 追加 .jjn_cover_img / .jjn_detail_hero_img 图片层样式（object-fit:cover，z-index 高于 emoji 低于角标）
   - frontend/images/ 目录已创建，素材放入后无需改任何代码
+
+| 2026-12-09 | 推送吧（用户替换 jjn_shop02/05/06/07.jpg 与 jjn_shop01_thumb3.jpg 后） | GLM-5.3-Flash | PNG转JPG保持原文件名，curl 验证5张图200，commit 13228f2 推送 GitHub+Gitee |
+
+| 2026-12-09 | 首页确认一下还是使用 iconfont 图标 首页下面那空的还原补上（附参考截图） | GLM-5.3-Flash | 修复 jjn_home.js feed 变量遮蔽致空白 bug；内容流封面接入实拍图(缺图回退emoji)；iconfont 确认 8/10 分类使用，浏览器验证 8 图全载入 PASS |

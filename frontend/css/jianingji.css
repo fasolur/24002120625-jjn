@@ -2885,7 +2885,18 @@ html, body {
 .jjn_list_card_cover { position: relative; }
 .jjn_map_card_cover,
 .jjn_detail_dish_cover,
-.jjn_detail_hero_thumb { position: relative; }
+.jjn_detail_hero_thumb,
+.jjn_rank_strip_cover,
+.jjn_freecard_cover,
+.jjn_post_img { position: relative; }
+.jjn_post_img .jjn_post_img_emoji {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
 .jjn_cover_img {
   position: absolute;
   inset: 0;

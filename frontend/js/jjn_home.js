@@ -46,21 +46,25 @@
     });
   }
 
-  /* ===== 社区内容流（前端 mock，按参考图真实内容）===== */
+  /* ===== 社区内容流（前端 mock，按参考图真实内容；封面用本地实拍图，缺图回退 emoji）===== */
   function jjn_renderFeed() {
     console.log('[feed] mock community posts');
-    var jjn_feed = [
-      { type: 'rank_strip', cover: '🍲', title: '五常地锅炖', badge: '口味榜第2名', sub: '3.0km · 68元/人' },
-      { type: 'freecard', badge: '免费试', title: '磨盘山下双人套餐', nowPrice: '¥0', oldPrice: '¥275', dist: '7.3km', cover: '🍽️' },
-      { type: 'post', title: '大连高新园区三家美食 🔥🔥🔥', imgs: ['🍲','🦀','🍖'], tags: ['#打卡指南','#必吃榜'], text: '火锅+大连海鲜+烧烤，美味打卡！推荐这三家，量大味好还实惠，高新园附近的同学可以走起了～', author: '懒人虾飞行', likes: 3, showHeart: true },
-      { type: 'post', title: '下次有机会还会来的羊汤不错，汤水可以免费免费加', imgs: ['🥘','🥟','🍲'], tag: '必吃喝 上榜餐厅', text: '大连这家羊汤馆真的绝了，鲜而不膻，大饼免费加，汤也可以续。老板人特别好，吃撑了还送了糖蒜，下次一定要带爸妈来！📍高新园', loc: '高新园', author: '偏爱人间烟火', likes: 18, showHeart: false }
+    var feedData = [
+      { type: 'rank_strip', img: 'jjn_shop02.jpg', cover: '🍲', title: '五常地锅炖', badge: '口味榜第2名', sub: '3.0km · 68元/人' },
+      { type: 'freecard', img: 'jjn_shop08.jpg', badge: '免费试', title: '磨盘山下双人套餐', nowPrice: '¥0', oldPrice: '¥275', dist: '7.3km', cover: '🍽️' },
+      { type: 'post', title: '大连高新园区三家美食 🔥🔥🔥', imgs: ['jjn_shop04.jpg','jjn_shop05.jpg','jjn_shop06.jpg'], tags: ['#打卡指南','#必吃榜'], text: '火锅+大连海鲜+烧烤，美味打卡！推荐这三家，量大味好还实惠，高新园附近的同学可以走起了～', author: '懒人虾飞行', likes: 3, showHeart: true },
+      { type: 'post', title: '下次有机会还会来的羊汤不错，汤水可以免费免费加', imgs: ['jjn_shop01.jpg','jjn_shop07.jpg','jjn_shop03.jpg'], tag: '必吃喝 上榜餐厅', text: '大连这家羊汤馆真的绝了，鲜而不膻，大饼免费加，汤也可以续。老板人特别好，吃撑了还送了糖蒜，下次一定要带爸妈来！📍高新园', loc: '高新园', author: '偏爱人间烟火', likes: 18, showHeart: false }
     ];
 
+    function coverImg(name) {
+      return '<img class="jjn_cover_img" src="images/' + name + '" onerror="this.remove()" alt="">';
+    }
+
     var html = '';
-    jjn_feed.forEach(function (c) {
+    feedData.forEach(function (c) {
       if (c.type === 'rank_strip') {
         html += '<div class="jjn_rank_strip">'
-              + '  <div class="jjn_rank_strip_cover">' + c.cover + '</div>'
+              + '  <div class="jjn_rank_strip_cover">' + coverImg(c.img) + c.cover + '</div>'
               + '  <div class="jjn_rank_strip_body">'
               + '    <div class="jjn_rank_strip_title">' + c.title + '</div>'
               + '    <div class="jjn_rank_strip_sub">'
@@ -72,6 +76,7 @@
         html += '<div class="jjn_freecard">'
               + '  <div class="jjn_freecard_cover">'
               + '    <div class="jjn_freecard_badge">' + c.badge + '</div>'
+              +        coverImg(c.img)
               + '    <span>' + c.cover + '</span>'
               + '  </div>'
               + '  <div class="jjn_freecard_body">'
@@ -88,7 +93,10 @@
               + '  <div class="jjn_post_head">' + c.title + '</div>';
         if (c.imgs && c.imgs.length) {
           html += '  <div class="jjn_post_imgs">';
-          c.imgs.forEach(function (em) { html += '<div class="jjn_post_img">' + em + '</div>'; });
+          c.imgs.forEach(function (name) {
+            html += '<div class="jjn_post_img">' + coverImg(name)
+                  + '<span class="jjn_post_img_emoji">🍜</span></div>';
+          });
           html += '  </div>';
         }
         if (c.tags && c.tags.length) {
