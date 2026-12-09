@@ -11,11 +11,13 @@ const jjn_dbTestRouter = require('./dbTest');
 const jjn_categoryRouter = require('./category');
 const jjn_shopRouter = require('./shop');
 const jjn_userRouter = require('./user');
+const jjn_reviewRouter = require('./review');
 
 jjn_router.use('/health', jjn_healthRouter);
 jjn_router.use('/db-test', jjn_dbTestRouter);
 jjn_router.use('/category', jjn_categoryRouter);
 jjn_router.use('/shop', jjn_shopRouter);
 jjn_router.use('/user', jjn_userRouter);
+jjn_router.use('/review', jjn_reviewRouter);
 
 module.exports = jjn_router;

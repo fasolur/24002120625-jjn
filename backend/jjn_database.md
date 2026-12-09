@@ -144,3 +144,50 @@ MySQL 8 默认 `caching_sha2_password`，mysql2 连接需开启 RSA 公钥检索
 allowPublicKeyRetrieval: true
 ```
 - 修改时间：2026-12-09
+
+## 8. 榜单对齐参考图：jjn_shop 加 cuisine_tag 列 + 美食商户数据更新
+```sql
+ALTER TABLE jjn_shop
+  ADD COLUMN cuisine_tag VARCHAR(30) DEFAULT NULL COMMENT '菜系标签（榜单chips行）' AFTER distance;
+
+-- 美食商户（category_id=1）改名/评分/价格/距离/点评数，保证
+-- /api/shop/list?category_id=1 按 rating DESC, review_count DESC 排序 = 参考图 TOP 顺序
+-- praise_rate 语义调整为"热门指数*100"（9346 = 93.46）
+UPDATE jjn_shop SET name='黄泥川·旅顺羊肉汤·大连地方菜（黄泥川店）', rating=4.8, avg_price=75,  distance='489m',   review_count=7674, cuisine_tag='农家菜',   praise_rate=9346, intro='羊汤味道纯正，汤鲜肉嫩，非遗全羊' WHERE id=1;
+UPDATE jjn_shop SET name='大鑫烤肉城',               rating=4.4, avg_price=65,  distance='15.3km', review_count=3521, cuisine_tag='韩式烤肉', praise_rate=8932, intro='赠送小菜丰富，肉质新鲜'           WHERE id=2;
+UPDATE jjn_shop SET name='时隐茶寮（私房菜 茶 咖啡）', rating=4.4, avg_price=102, distance='19.5km', review_count=1310, cuisine_tag='私房菜',   praise_rate=8827, intro='茶点正宗美味'                     WHERE id=3;
+UPDATE jjn_shop SET name='坊间老菜',                 rating=4.3, avg_price=68,  distance='5.2km',  review_count=2890, cuisine_tag='东北菜',   praise_rate=8615, intro='地道大连老菜，三鲜焖子必点'       WHERE id=4;
+UPDATE jjn_shop SET name='大梁鸡架（总店）',         rating=4.2, avg_price=32,  distance='1.2km',  review_count=5632, cuisine_tag='小吃',     praise_rate=8402, intro='大连鸡架天花板，营业到凌晨'       WHERE id=5;
+UPDATE jjn_shop SET name='群英楼老菜',               rating=4.2, avg_price=98,  distance='2.5km',  review_count=2103, cuisine_tag='东北菜',   praise_rate=8350, intro='大连老菜代表，三鲜焖子必点'       WHERE id=6;
+UPDATE jjn_shop SET name='正黄旗海鲜烧烤大排档',     rating=4.1, avg_price=156, distance='2.1km',  review_count=4521, cuisine_tag='烧烤',     praise_rate=8211, intro='大连本地人常去的海鲜烧烤大排档'   WHERE id=7;
+UPDATE jjn_shop SET name='一锅到底家常菜',           rating=4.0, avg_price=58,  distance='7.3km',  review_count=987,  cuisine_tag='家常菜',   praise_rate=8064, intro='高新区人气工作餐，量大实惠'       WHERE id=8;
+```
+- 执行时间：2026-12-09
+- 执行脚本：`backend/scripts/updateShopsForRank.js`（列已存在时自动跳过）
+- 验证输出：榜单顺序 = 黄泥川(4.8) → 大鑫烤肉城(4.4, 3521条) → 时隐茶寮(4.4, 1310条) → 坊间老菜(4.3)，与参考图 TOP01-04 一致
+
+## 9. 点评表 jjn_review（第4个主实体，8 条测试数据）
+```sql
+CREATE TABLE IF NOT EXISTS jjn_review (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  shop_id INT NOT NULL COMMENT '商户ID（jjn_shop.id）',
+  user_name VARCHAR(50) NOT NULL COMMENT '评价人昵称',
+  rating TINYINT DEFAULT 5 COMMENT '星级 1-5',
+  content VARCHAR(500) NOT NULL COMMENT '评价内容',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '评价时间',
+  INDEX idx_shop (shop_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO jjn_review (shop_id, user_name, rating, content, created_at) VALUES
+(1, '大连老饕',   5, '羊汤真的太鲜了！汤头浓郁，羊肉很嫩，服务员热情，下次带朋友再来。', '2026-12-05 12:30:00'),
+(1, '星海漫步者', 5, '环境不错，包间很宽敞，全羊份量很足，三四个人吃得很饱。',           '2026-11-28 18:20:00'),
+(1, '吃货小王',   4, '味道一如既往的好，就是饭点排队时间长，建议提前预约。',             '2026-11-20 19:05:00'),
+(2, '韩餐爱好者', 4, '烤肉火候到位，小菜确实给得多，续了好几盘。',                       '2026-12-01 13:10:00'),
+(3, '大学城妹子', 5, '茶点正宗美味！环境安静适合下午茶，拍照也好看。',                   '2026-11-25 15:40:00'),
+(4, 'IT 宅男',    4, '三鲜焖子必点，老味道，价格实惠。',                                 '2026-11-18 12:00:00'),
+(5, '新晋宝妈',   5, '鸡架一绝！深夜营业太友好了，打包回家追剧标配。',                   '2026-12-03 21:30:00'),
+(7, '东港夜景控', 5, '海鲜新鲜，大排档氛围拉满，夏天来更舒服。',                         '2026-11-15 20:00:00');
+```
+- 执行时间：2026-12-09
+- 执行脚本：`backend/scripts/initReview.js`（可重复执行，先 DELETE 再 INSERT）
+- 用途：详情页评价 Tab 通过 GET /api/review/list?shop_id=xxx 读取

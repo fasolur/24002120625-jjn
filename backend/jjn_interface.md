@@ -312,3 +312,27 @@
   }
   ```
 - **修改时间**：2026-12-09
+
+## 12. 评价列表（按商户）
+- **接口路径**：`/api/review/list`
+- **HTTP 方法**：GET
+- **请求参数**：`shop_id`（必填，商户 ID）
+- **请求示例**：
+  ```
+  GET http://localhost:8625/api/review/list?shop_id=1
+  ```
+- **响应格式**：
+  ```json
+  {
+    "code": 0,
+    "message": "ok",
+    "data": {
+      "total": 3,
+      "list": [
+        { "id": 1, "shop_id": 1, "user_name": "大连老饕", "rating": 5, "content": "羊汤真的太鲜了！...", "created_at": "2026-12-05T04:30:00.000Z" }
+      ]
+    }
+  }
+  ```
+- **说明**：按 created_at 倒序；前端将 UTC 时间转本地展示
+- **修改时间**：2026-12-09

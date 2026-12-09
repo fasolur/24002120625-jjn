@@ -184,3 +184,14 @@
   - `backend/src/routes/shop.js` 挂载 `GET /search`
   - 重启后端实测：`/api/shop/search?kw=羊汤` 返回 total=1 + 黄泥川商户 ✓
   - 追加 jjn_interface.md 第11节
+
+## 2026-12-09（四）新建 review 表 + 评价接口，详情页评价改为真实读库
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 按既定顺序执行第⑤步：review 表（第4个主实体）+ 评价接口，详情页评价从写死 mock 改为读库。
+- **产出与修改**：
+  - `backend/scripts/initReview.js`：建 jjn_review 表（shop_id/user_name/rating/content/created_at）+ 8 条评价（覆盖商户1-8）
+  - `backend/src/controllers/review.js` + `routes/review.js`：GET /api/review/list?shop_id=xxx（created_at 倒序）
+  - `routes/index.js` 挂载 reviewRouter；重启后端实测 shop_id=1 返回 3 条 ✓
+  - `frontend/js/jjn_detail.js`：评价 Tab 改 fetch /api/review/list，失败回退 mock；UTC 时间转本地格式化
+  - 追加 jjn_database.md 第9节（建表 SQL+INSERT）、jjn_interface.md 第12节
