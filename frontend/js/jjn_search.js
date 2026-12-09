@@ -1,57 +1,71 @@
 /**
  * 姓名：冀佳宁 | 学号：24002120625
- * 时间：2026-12-09 | 大模型：Trae
- * 搜索页交互：
- *   1. 表单提交 → 写入 localStorage 搜索历史（最多 10 条，去重）
- *   2. 搜索历史渲染 / 清空
- *   3. 搜索发现渲染 + 换一换（动画）
- *   4. 点评热点 12 条榜单渲染（参考图精确文案）
- *   5. 返回顶部（滚动监听）
- *   6. 表单校验（空值提示）
+ * 时间：2026-12-09 | 大模型：GLM-5.3-Flash
+ * 搜索结果页（search.html）交互：
+ *   1. 表单提交（空值校验）→ GET /api/shop/search?kw=xxx&page=N
+ *   2. 搜索历史：localStorage（最多10条，去重，可清空）
+ *   3. 搜索发现：热门词点击即搜
+ *   4. 结果渲染：复用榜单卡片样式；空结果显示空状态
+ *   5. 结果分页（上一页/下一页）；返回顶部
  */
 
 (function () {
   'use strict';
 
-  /* ========== 参考图数据（前端 mock，真实环境可 /api/shop/search 替换） ========== */
-  var DISCOVER_POOL = [
-    '黄泥川羊汤', '大连恒隆广场', '杉木すぎき sugiki', '拼豆',
-    '火锅', '百分百万象季抽千元', '不咸糖水', '羊汤',
-    '旅顺美食', '高新万达', '奥林匹克', '东港海边',
-    '日式拉面', '自助烤肉', '下午茶', '露营基地'
-  ];
-
-  // 参考图前 4 行（8 个，2 列）作为初始发现
-  var INITIAL_DISCOVER = DISCOVER_POOL.slice(0, 8);
-
-  // 参考图里的「点评热点」12 条（文字 + 热度）
-  var HOT_LIST = [
-    { title: '谁不想在惬意的冬夜来口热红酒', hot: '100.8万' },
-    { title: '北京迎来今冬首场大雪',           hot: '97.8万'  },
-    { title: '来2026评友节解锁闪光回忆',       hot: '96.3万'  },
-    { title: '吃一顿药膳汤底走地鸡暖胃滋补',   hot: '94.8万'  },
-    { title: '来一顿暖乎乎的鱼籽鱼泡火锅',     hot: '93.2万'  },
-    { title: '谁不想初冬来个草莓桶下午茶',     hot: '88.5万'  },
-    { title: '来顿羊蝎子火锅温补又暖身体',     hot: '77.1万'  },
-    { title: '2027年夜饭可以开始订了',          hot: '60.4万'  },
-    { title: '秋冬交替采摘柑橘草莓正当时',      hot: '56.4万'  },
-    { title: '芋泥烤蛋奶也太适合秋冬了吧',      hot: '46.1万'  },
-    { title: '咒语糖葫芦都出蛋糕了',            hot: '36.9万'  },
-    { title: '让每一场心动都有真实坐标',        hot: '33.5万'  }
-  ];
-
+  var PAGE_SIZE = 6;
   var STORAGE_KEY = 'jjn_search_history_v1';
   var HISTORY_MAX = 10;
 
+  var DISCOVER = ['羊汤', '烤肉', '茶', '海鲜', '鸡架', '焖子', '烧烤', '农家菜'];
+
+  var EMOJI_MAP = [
+    { kw: '羊肉汤', emoji: '🍲' }, { kw: '羊汤', emoji: '🍲' }, { kw: '羊', emoji: '🍲' },
+    { kw: '烤肉', emoji: '🥩' }, { kw: '烧烤', emoji: '🍖' },
+    { kw: '茶寮', emoji: '🍵' }, { kw: '茶', emoji: '🍵' },
+    { kw: '老菜', emoji: '🥘' }, { kw: '海鲜', emoji: '🦐' },
+    { kw: '鸡架', emoji: '🍗' }, { kw: '火锅', emoji: '🍲' },
+    { kw: '家常菜', emoji: '🥘' }, { kw: '咖啡', emoji: '☕' }
+  ];
+  function emojiFor(name) {
+    for (var i = 0; i < EMOJI_MAP.length; i++) {
+      if (name.indexOf(EMOJI_MAP[i].kw) !== -1) return EMOJI_MAP[i].emoji;
+    }
+    return '🍽️';
+  }
+  function starsStr(rating) {
+    var full = Math.round((rating || 0) * 2) / 2;
+    var out = '';
+    for (var i = 0; i < 5; i++) out += (i < Math.floor(full) ? '★' : '☆');
+    return out;
+  }
+  function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function districtOf(addr) {
+    var mt = String(addr || '').match(/([\u4e00-\u9fa5]{1,4}区)/);
+    return mt ? mt[1] : '大连';
+  }
+
+  /* ========== 状态 ========== */
+  var state = { kw: '', page: 1, totalPages: 1 };
+
   /* ========== DOM ========== */
-  var form        = document.getElementById('jjn_search_form');
-  var input       = document.getElementById('jjn_search_input');
-  var historyBox  = document.getElementById('jjn_history_section');
-  var historyTags = document.getElementById('jjn_history_tags');
-  var historyClear= document.getElementById('jjn_history_clear');
-  var discoverUl  = document.getElementById('jjn_search_discover');
-  var refreshBtn  = document.querySelector('.jjn_search_section_more');
-  var hotList     = document.getElementById('jjn_search_hot_list');
+  var form        = document.getElementById('jjn_sp_form');
+  var input       = document.getElementById('jjn_sp_input');
+  var historySec  = document.getElementById('jjn_sp_history');
+  var historyTags = document.getElementById('jjn_sp_history_tags');
+  var historyClr  = document.getElementById('jjn_sp_history_clear');
+  var discoverBox = document.getElementById('jjn_sp_discover');
+  var resultSec   = document.getElementById('jjn_sp_result');
+  var kwEcho      = document.getElementById('jjn_sp_kw_echo');
+  var resultCount = document.getElementById('jjn_sp_result_count');
+  var resultGrid  = document.getElementById('jjn_sp_result_grid');
+  var pager       = document.getElementById('jjn_sp_pager');
+  var pagerPrev   = document.getElementById('jjn_sp_pager_prev');
+  var pagerNext   = document.getElementById('jjn_sp_pager_next');
+  var pagerInfo   = document.getElementById('jjn_sp_pager_info');
+  var emptyBox    = document.getElementById('jjn_sp_empty');
   var backTop     = document.getElementById('jjn_back_top');
 
   /* ========== 历史存取 ========== */
@@ -64,7 +78,6 @@
       return [];
     }
   }
-
   function saveHistory(list) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, HISTORY_MAX)));
@@ -72,188 +85,189 @@
       console.warn('[search] saveHistory 失败', e);
     }
   }
-
   function pushHistory(kw) {
     if (!kw) return;
     var list = loadHistory().filter(function (x) { return x !== kw; });
     list.unshift(kw);
     saveHistory(list);
   }
-
-  /* ========== 渲染 ========== */
   function renderHistory() {
     var list = loadHistory();
-    if (!list.length) {
-      historyBox.hidden = true;
-      return;
-    }
-    historyBox.hidden = false;
+    historySec.hidden = !list.length;
     historyTags.innerHTML = '';
     list.forEach(function (kw) {
       var span = document.createElement('span');
-      span.className = 'jjn_search_tag';
+      span.className = 'jjn_sp_tag';
       span.textContent = kw;
       span.addEventListener('click', function () { doSearch(kw); });
       historyTags.appendChild(span);
     });
   }
 
-  function renderDiscover(arr) {
-    discoverUl.innerHTML = '';
-    arr.forEach(function (kw) {
-      var li = document.createElement('li');
-      li.textContent = kw;
-      li.addEventListener('click', function () { doSearch(kw); });
-      discoverUl.appendChild(li);
+  /* ========== 搜索发现 ========== */
+  function renderDiscover() {
+    discoverBox.innerHTML = '';
+    DISCOVER.forEach(function (kw) {
+      var span = document.createElement('span');
+      span.className = 'jjn_sp_tag';
+      span.textContent = kw;
+      span.addEventListener('click', function () { doSearch(kw); });
+      discoverBox.appendChild(span);
     });
   }
 
-  function renderHot() {
-    hotList.innerHTML = '';
-    HOT_LIST.forEach(function (item, idx) {
-      var li = document.createElement('li');
-
-      var rank = document.createElement('span');
-      rank.className = 'jjn_search_hot_rank';
-      rank.textContent = (idx + 1);
-
-      var body = document.createElement('div');
-      body.className = 'jjn_search_hot_body';
-
-      var text = document.createElement('span');
-      text.className = 'jjn_search_hot_text';
-      text.textContent = item.title;
-
-      var meta = document.createElement('span');
-      meta.className = 'jjn_search_hot_meta';
-      meta.textContent = item.hot;
-
-      body.appendChild(text);
-      body.appendChild(meta);
-
-      li.appendChild(rank);
-      li.appendChild(body);
-
-      li.addEventListener('click', function () { doSearch(item.title); });
-      hotList.appendChild(li);
-    });
-  }
-
-  /* ========== 搜索动作（mock，真实项目走 /api/shop/search） ========== */
-  function doSearch(kw) {
+  /* ========== 搜索动作 ========== */
+  function doSearch(kw, page) {
     kw = (kw || '').trim();
     if (!kw) {
+      showToast('请输入搜索内容');
       input.focus();
       return;
     }
-    pushHistory(kw);
+    state.kw = kw;
+    state.page = page || 1;
     input.value = kw;
+    pushHistory(kw);
     renderHistory();
-    console.log('[search] 关键词:', kw);
 
-    // 演示：若存在 home.html，则在 query 上带 kw 跳回首页；无 home 时跳 list
-    if (location.hostname) {
-      try {
-        // 仅本地演示，无真实结果页，暂保留在当前页并给个轻提示
-        showToast('搜索：' + kw);
-      } catch (e) {}
-    }
+    // 隐藏历史/发现，展示结果区
+    resultSec.hidden = false;
+    emptyBox.hidden = true;
+    pager.style.display = 'none';
+    resultGrid.innerHTML = '';
+    kwEcho.textContent = kw;
+    console.log('[search] 关键词:', kw, '页码:', state.page);
+
+    fetch('/api/shop/search?kw=' + encodeURIComponent(kw) + '&page=' + state.page + '&size=' + PAGE_SIZE)
+      .then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (json && json.code === 0 && json.data) {
+          console.log('[search] 结果 total:', json.data.total);
+          renderResult(json.data.list, json.data.total);
+        } else {
+          console.warn('[search] API 失败:', json && json.message);
+          showEmpty();
+        }
+      })
+      .catch(function (err) {
+        console.warn('[search] fetch 失败（后端未启动？）', err);
+        showEmpty();
+      });
   }
 
-  /* ========== 轻量 Toast ========== */
+  function showEmpty() {
+    resultSec.hidden = true;
+    emptyBox.hidden = false;
+  }
+
+  /* ========== 结果渲染（复用榜单卡片样式） ========== */
+  function renderResult(list, total) {
+    if (!list || !list.length) {
+      showEmpty();
+      return;
+    }
+    resultGrid.innerHTML = '';
+    list.forEach(function (shop, idx) {
+      var rank = (state.page - 1) * PAGE_SIZE + idx + 1;
+      var emoji = emojiFor(shop.name);
+      var coverBg = 'jjn_list_card_cover_bg' + ((rank - 1) % 5 + 1);
+      var rating = Number(shop.rating || 0).toFixed(1);
+      var price = Number(shop.avg_price || 0);
+      var hotVal = (Number(shop.praise_rate || 8800) / 100).toFixed(2);
+
+      var card = document.createElement('div');
+      card.className = 'jjn_list_card';
+      card.innerHTML =
+        '<div class="jjn_list_card_left">' +
+          '<div class="jjn_list_card_cover ' + coverBg + '">' + emoji + '</div>' +
+        '</div>' +
+        '<div class="jjn_list_card_body">' +
+          '<div class="jjn_list_card_title">' + escapeHtml(shop.name) + '</div>' +
+          '<div class="jjn_list_card_row">' +
+            '<span class="jjn_list_card_stars">' + starsStr(shop.rating || 0) + '</span>' +
+            '<span class="jjn_list_card_rating">' + rating + '</span>' +
+            '<span class="jjn_list_card_price"><b>¥' + price + '</b>/人</span>' +
+          '</div>' +
+          '<div class="jjn_list_card_row jjn_list_card_chips">' +
+            '<span class="jjn_list_card_chip">' + escapeHtml(districtOf(shop.address)) + '</span>' +
+            '<span class="jjn_list_card_chip">' + escapeHtml(shop.cuisine_tag || '美食') + '</span>' +
+            '<span class="jjn_list_card_chip">' + escapeHtml(shop.distance || '') + '</span>' +
+          '</div>' +
+          '<div class="jjn_list_card_row jjn_list_card_hotrow">' +
+            '<span class="jjn_list_card_hot"><span class="jjn_list_card_hot_flame">🔥</span>热门指数' + hotVal + '</span>' +
+          '</div>' +
+          '<div class="jjn_list_card_hint"><span class="jjn_list_card_hint_icon">✦</span>' + escapeHtml(shop.intro || '本地人气店') + '</div>' +
+        '</div>';
+      card.addEventListener('click', function () {
+        location.href = 'detail.html?id=' + shop.id;
+      });
+      resultGrid.appendChild(card);
+    });
+
+    resultCount.textContent = '共 ' + total + ' 家';
+    state.totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    pager.style.display = 'flex';
+    pagerInfo.textContent = '第 ' + state.page + ' / ' + state.totalPages + ' 页';
+    pagerPrev.disabled = state.page <= 1;
+    pagerNext.disabled = state.page >= state.totalPages;
+  }
+
+  /* ========== 事件绑定 ========== */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    doSearch(input.value);
+  });
+  historyClr.addEventListener('click', function () {
+    saveHistory([]);
+    renderHistory();
+    console.log('[search] 历史已清空');
+  });
+  pagerPrev.addEventListener('click', function () {
+    if (state.page > 1) doSearch(state.kw, state.page - 1);
+  });
+  pagerNext.addEventListener('click', function () {
+    if (state.page < state.totalPages) doSearch(state.kw, state.page + 1);
+  });
+
+  /* ========== 返回顶部 ========== */
+  function bindBackTop() {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(function () {
+          backTop.classList.toggle('jjn_back_top_show', window.pageYOffset > 220);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ========== Toast ========== */
   var _toastTimer = null;
   function showToast(msg) {
     var t = document.createElement('div');
-    t.style.cssText = [
-      'position:fixed', 'top:50%', 'left:50%',
-      'transform:translate(-50%,-50%)',
-      'background:rgba(0,0,0,.75)', 'color:#fff',
-      'font-size:13px', 'padding:8px 14px', 'border-radius:6px',
-      'z-index:9999'
-    ].join(';');
+    t.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:8px 14px;border-radius:6px;z-index:9999';
     t.textContent = msg;
     document.body.appendChild(t);
     clearTimeout(_toastTimer);
     _toastTimer = setTimeout(function () { t.remove(); }, 1200);
   }
 
-  /* ========== 换一换（搜索发现） ========== */
-  function refreshDiscover() {
-    var pool = DISCOVER_POOL.slice();
-    // Fisher-Yates 取前 8 条
-    for (var i = pool.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-    }
-    renderDiscover(pool.slice(0, 8));
-
-    // 让 ⟳ 有个小旋转动画（重触发 animation）
-    var icon = refreshBtn.querySelector('.jjn_search_section_refresh');
-    if (icon) {
-      icon.style.animation = 'none';
-      // 强制 reflow
-      void icon.offsetWidth;
-      icon.style.animation = '';
-    }
-  }
-
-  /* ========== 滚动监听：返回顶部 ========== */
-  function bindBackTop() {
-    var ticking = false;
-    function update() {
-      if (!ticking) {
-        requestAnimationFrame(function () {
-          if (window.pageYOffset > 220) {
-            backTop.classList.add('jjn_back_top_show');
-          } else {
-            backTop.classList.remove('jjn_back_top_show');
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    backTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  /* ========== 事件绑定 ========== */
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var kw = input.value.trim();
-    if (!kw) {
-      showToast('请输入搜索内容');
-      input.focus();
-      return;
-    }
-    doSearch(kw);
-  });
-
-  historyClear.addEventListener('click', function () {
-    saveHistory([]);
-    renderHistory();
-  });
-
-  if (refreshBtn) {
-    refreshBtn.addEventListener('click', refreshDiscover);
-  }
-
-  /* ========== 启动 ========== */
+  /* ========== 启动：URL 带 kw 自动搜索 ========== */
   function init() {
     renderHistory();
-    renderDiscover(INITIAL_DISCOVER);
-    renderHot();
+    renderDiscover();
     bindBackTop();
-    // URL 带 kw 参数时自动填入并立即搜索（演示）
     try {
       var usp = new URLSearchParams(location.search);
       var kw = usp.get('kw');
-      if (kw) { input.value = kw; doSearch(kw); }
+      if (kw) doSearch(kw);
     } catch (e) {}
     console.log('[search] init ok');
   }
-
   document.addEventListener('DOMContentLoaded', init);
 })();

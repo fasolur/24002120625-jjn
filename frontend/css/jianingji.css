@@ -1085,3 +1085,939 @@ html, body {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
 }
+
+/* ============================================================
+   List / 榜单页样式（2026-12-09 二版：按参考图逐块对齐）
+   顶部‹+大连黑chip+图标组 → 居中Banner(拱形橙光) → 橙块分类Tab
+   → 浅红胶囊榜单Tab → TOP缎带卡片(图左文右+chips+热门指数)
+   ============================================================ */
+
+.jjn_list_body { background: #f2f2f4; padding-bottom: 20px; }
+
+/* 顶部 header（白底，参考图第一屏即白） */
+.jjn_list_header {
+  position: sticky; top: 0; z-index: 120;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.jjn_list_back {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700;
+  color: #222; text-decoration: none; line-height: 1;
+}
+/* 城市 chip：深色圆角胶囊 */
+.jjn_list_city {
+  background: #1f1f1f;
+  color: #fff;
+  font-size: 13px; font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 15px;
+  white-space: nowrap;
+}
+.jjn_list_city .jjn_caret { color: rgba(255,255,255,.8); font-size: 9px; margin-left: 2px; }
+/* 右侧图标组：图标+小字 上下排 */
+.jjn_list_tools {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 16px;
+}
+.jjn_list_tool {
+  display: flex; flex-direction: column; align-items: center;
+  color: #333; cursor: pointer;
+}
+.jjn_list_tool_icn { font-size: 16px; line-height: 1; }
+.jjn_list_tool_txt { font-size: 9px; color: #666; margin-top: 2px; }
+.jjn_list_tool_more {
+  font-size: 18px; font-weight: 700; color: #222;
+  flex-direction: row; letter-spacing: 1px;
+}
+
+/* ===== 榜单 Banner：居中 + 拱形橙光（黑底圆角大卡） ===== */
+.jjn_list_banner {
+  margin: 10px 10px 8px;
+  padding: 22px 14px 16px;
+  background:
+    radial-gradient(120% 90% at 50% -18%, rgba(255,110,50,.55) 0%, rgba(255,110,50,.14) 46%, rgba(0,0,0,0) 70%),
+    linear-gradient(180deg, #26140c 0%, #1a1a1a 60%, #161616 100%);
+  border-radius: 14px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.jjn_list_banner_logo_row {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-bottom: 8px;
+}
+.jjn_list_banner_wreath { font-size: 14px; opacity: .55; transform: scaleX(-1); }
+.jjn_list_banner_wreath_r { transform: none; }
+.jjn_list_banner_logo {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7a3b, #ff4d2d);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 0 0 2px rgba(255,210,80,.6), 0 2px 8px rgba(255,90,40,.45);
+}
+.jjn_list_banner_name {
+  font-size: 20px; font-weight: 800; color: #fff;
+  letter-spacing: 1px;
+}
+.jjn_list_banner_badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff9a2b, #ff5a1f);
+  color: #fff;
+  font-size: 13px; font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transform: translateY(-2px);
+}
+.jjn_list_banner_slogan {
+  font-size: 16px; font-weight: 800;
+  background: linear-gradient(90deg, #ffe6a8, #ffb74d 55%, #ffd98c);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.jjn_list_banner_desc {
+  font-size: 10px; color: rgba(255,255,255,.55);
+  margin-bottom: 12px;
+}
+.jjn_list_banner_btn {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.3);
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/* ===== 分类 Tab：全部美食=橙色填充块+下方小三角，其余文字，横滑 ===== */
+.jjn_list_cattabs {
+  background: #fff;
+  padding: 8px 0 2px;
+  overflow: hidden;
+}
+.jjn_list_cattabs_inner {
+  display: flex; gap: 6px;
+  padding: 0 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.jjn_list_cattabs_inner::-webkit-scrollbar { display: none; }
+.jjn_list_cat {
+  font-size: 14px; color: #333;
+  padding: 7px 12px;
+  border-radius: 8px;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.jjn_list_cat.jjn_list_cat_active {
+  background: linear-gradient(135deg, #ff8a2b, #ff5a1f);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+}
+/* 选中块下方小三角 */
+.jjn_list_cat.jjn_list_cat_active::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -5px;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #ff5a1f;
+}
+
+/* ===== 区域 + 榜单 Tab（吸顶；必吃榜=浅红胶囊） ===== */
+.jjn_list_subtabs {
+  position: sticky; top: 46px; z-index: 110;
+  background: #fff;
+  display: flex; align-items: center;
+  padding: 0 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.jjn_list_subtab_city {
+  flex-shrink: 0;
+  font-size: 14px; font-weight: 700; color: #222;
+  padding: 11px 0;
+  margin-right: 14px;
+}
+.jjn_list_subtab_city .jjn_caret { font-size: 9px; color: #666; margin-left: 2px; }
+.jjn_list_subtabs_scroll {
+  flex: 1;
+  display: flex; gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.jjn_list_subtabs_scroll::-webkit-scrollbar { display: none; }
+.jjn_list_subtab {
+  font-size: 13px; color: #666;
+  padding: 4px 10px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.jjn_list_subtab.jjn_list_subtab_active {
+  color: #ff4d1f;
+  font-weight: 700;
+  background: #ffece5;
+}
+
+/* ===== 主体 ===== */
+.jjn_list_main { padding: 10px 10px 30px; }
+.jjn_list_loading, .jjn_list_error {
+  text-align: center; font-size: 13px; color: #999;
+  padding: 40px 0;
+}
+.jjn_list_error { color: #ff4d4d; }
+
+/* ===== TOP 排行卡片：左上缎带 + 左图右文 ===== */
+.jjn_list_grid { display: flex; flex-direction: column; gap: 10px; }
+.jjn_list_card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 12px 10px 14px;
+  display: flex; gap: 10px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  transition: transform .12s, box-shadow .15s;
+  overflow: visible;
+  margin-top: 10px;
+}
+.jjn_list_card:active { transform: scale(.99); }
+/* 左上角缎带 TOP01（折角造型） */
+.jjn_list_card_rank {
+  position: absolute; left: -4px; top: -10px;
+  padding: 2px 10px 3px 8px;
+  background: linear-gradient(135deg, #ff4d1f, #ff2d2d);
+  color: #fff;
+  font-size: 11px; font-weight: 800;
+  border-radius: 3px 6px 6px 0;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  box-shadow: 0 2px 5px rgba(255,45,45,.4);
+  letter-spacing: .5px;
+}
+.jjn_list_card_rank.jjn_rank_2 { background: linear-gradient(135deg, #ff7a1f, #ff4d1f); }
+.jjn_list_card_rank.jjn_rank_3 { background: linear-gradient(135deg, #ff9b2b, #ff7a1f); }
+.jjn_list_card_rank.jjn_rank_other { background: linear-gradient(135deg, #c2c2c6, #9a9aa0); }
+
+/* 左侧封面 */
+.jjn_list_card_left {
+  width: 92px; height: 92px;
+  flex-shrink: 0;
+  position: relative;
+}
+.jjn_list_card_cover {
+  width: 100%; height: 100%;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 46px;
+  color: #fff;
+  overflow: hidden;
+}
+.jjn_list_card_cover_bg1 { background: linear-gradient(135deg, #ffb35c, #ff5a1f); }
+.jjn_list_card_cover_bg2 { background: linear-gradient(135deg, #ff8a7a, #e02d2d); }
+.jjn_list_card_cover_bg3 { background: linear-gradient(135deg, #b98a5c, #7a4a20); }
+.jjn_list_card_cover_bg4 { background: linear-gradient(135deg, #ffcf99, #ff8a3b); }
+.jjn_list_card_cover_bg5 { background: linear-gradient(135deg, #c5e0ff, #3a8bff); }
+
+/* 右侧文本 */
+.jjn_list_card_body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.jjn_list_card_title {
+  font-size: 16px; font-weight: 800; color: #111;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  margin-bottom: 5px;
+  padding-right: 2px;
+}
+.jjn_list_card_row {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 5px;
+  font-size: 12px; color: #666;
+}
+.jjn_list_card_stars { color: #ff7a1f; font-size: 12px; letter-spacing: 1px; }
+.jjn_list_card_rating { color: #ff4d1f; font-weight: 800; font-size: 14px; }
+.jjn_list_card_price { color: #333; font-size: 12px; }
+.jjn_list_card_price b { color: #111; font-weight: 700; font-size: 13px; }
+/* 地点 chips 行 */
+.jjn_list_card_chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.jjn_list_card_chip {
+  background: #f4f4f6;
+  color: #555;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+/* 热门指数 + 榜单年份行 */
+.jjn_list_card_hotrow {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 4px;
+}
+.jjn_list_card_hot {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 700;
+  color: #ff5a1f;
+  background: #fff3e8;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.jjn_list_card_hot_flame { font-size: 11px; }
+.jjn_list_card_year { font-size: 11px; color: #999; }
+/* 亮点行 */
+.jjn_list_card_hint {
+  font-size: 11px; color: #999;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jjn_list_card_hint_icon { color: #bbb; margin-right: 2px; }
+
+/* ============================================================
+   Detail / 店铺详情页样式（2026-12-09 二版：按参考图逐块对齐）
+   暗红金框头图+品牌卡 → 圆形必吃榜印章店铺卡 → 排队独立行
+   → 优惠/推荐菜/评价三Tab → 双列套餐卡 → 底部操作栏
+   ============================================================ */
+
+.jjn_detail_body { background: #f2f2f4; padding-bottom: 72px; }
+
+/* ===== 头图区：暗红底 + 金色内框 + 品牌卡 ===== */
+.jjn_detail_hero {
+  position: relative;
+  width: 100%;
+  height: 236px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 60% at 70% 18%, rgba(255,140,60,.28) 0%, rgba(0,0,0,0) 60%),
+    linear-gradient(160deg, #7a1810 0%, #5c100b 55%, #430a06 100%);
+}
+/* 金色装饰内框 */
+.jjn_detail_hero::before {
+  content: "";
+  position: absolute; inset: 8px;
+  border: 2px solid rgba(212,160,80,.55);
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 4px rgba(120,20,10,.9), inset 0 0 24px rgba(0,0,0,.35);
+}
+/* 顶部返回 + 右上功能图标 */
+.jjn_detail_hero_top {
+  position: absolute; top: 16px; left: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 4;
+}
+.jjn_detail_hero_top .jjn_list_back {
+  color: #fff;
+  background: rgba(0,0,0,.25);
+  border-radius: 50%;
+}
+.jjn_detail_hero_tools { display: flex; gap: 10px; }
+.jjn_detail_hero_icn {
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px;
+  background: rgba(0,0,0,.25);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+.jjn_detail_hero_dot {
+  position: absolute; top: -3px; right: -3px;
+  background: #ff4d1f;
+  color: #fff; font-size: 8px; font-style: normal;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+/* 黄色播放钮（右上偏下） */
+.jjn_detail_hero_play {
+  position: absolute; right: 26px; top: 58px;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff1a3, #ffd100 62%, #ffa800 100%);
+  border: 3px solid rgba(255,235,180,.85);
+  color: #8a4a00;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  box-shadow: 0 4px 14px rgba(255,180,0,.5);
+  transition: transform .15s;
+  animation: jjn_play_pulse 2.6s ease-in-out infinite;
+}
+.jjn_detail_hero_play:active { transform: scale(.92); }
+@keyframes jjn_play_pulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(255,180,0,.5); }
+  50%      { box-shadow: 0 4px 22px rgba(255,180,0,.85); }
+}
+/* 中央品牌卡（黄泥川 非物质文化遗产） */
+.jjn_detail_brand {
+  position: absolute; left: 50%; top: 54%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 3;
+  padding: 10px 22px 12px;
+  background: linear-gradient(180deg, rgba(60,8,4,.55), rgba(40,5,2,.65));
+  border: 1px solid rgba(212,160,80,.5);
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+}
+.jjn_detail_brand_badges {
+  display: flex; justify-content: center; gap: 4px;
+  margin-bottom: 4px;
+}
+.jjn_detail_brand_badges span {
+  font-size: 9px; color: #ffd98c;
+  border: 1px solid rgba(212,160,80,.7);
+  padding: 0 5px;
+  border-radius: 2px;
+  line-height: 1.5;
+}
+.jjn_detail_brand_name {
+  font-family: "STKaiti", "KaiTi", "STSong", serif;
+  font-size: 44px; font-weight: 900;
+  color: #f5e6c8;
+  letter-spacing: 4px;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.jjn_detail_brand_sub {
+  font-size: 12px; color: #ffd98c;
+  letter-spacing: 5px;
+  margin-top: 2px;
+}
+.jjn_detail_brand_marks {
+  display: flex; justify-content: center; gap: 8px;
+  margin-top: 4px;
+  font-size: 10px; color: rgba(245,230,200,.7);
+}
+.jjn_detail_brand_marks span:nth-child(2) {
+  border: 1px solid rgba(212,160,80,.7);
+  border-radius: 50%;
+  width: 16px; height: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+/* 底部：3 缩略卡 + 视频/相册 */
+.jjn_detail_hero_bottom {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  display: flex; align-items: flex-end; gap: 6px;
+  z-index: 4;
+}
+.jjn_detail_hero_thumbs { display: flex; gap: 6px; }
+.jjn_detail_hero_thumb {
+  width: 52px; height: 52px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffb35c, #ff5a1f);
+  border: 2px solid rgba(255,255,255,.4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+  position: relative;
+}
+.jjn_detail_hero_thumb span { font-size: 20px; line-height: 1; }
+.jjn_detail_hero_thumb i {
+  font-style: normal;
+  font-size: 8px; color: rgba(255,255,255,.9);
+  margin-top: 1px;
+}
+.jjn_detail_hero_thumb_active {
+  border-color: #ffd100;
+  transform: translateY(-3px);
+}
+.jjn_detail_hero_btns { margin-left: auto; display: flex; flex-direction: column; gap: 5px; }
+.jjn_detail_hero_btn {
+  background: rgba(0,0,0,.35);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.25);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== 店铺信息卡 ===== */
+.jjn_detail_shop {
+  background: #fff;
+  padding: 14px 14px 8px;
+  position: relative;
+}
+/* 行1：左圆形必吃榜铜印 + 店名 */
+.jjn_detail_title_row {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 8px;
+}
+.jjn_detail_seal {
+  width: 58px; height: 58px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #f0d9ae 0%, #d9b878 45%, #b8924a 100%);
+  border: 2px solid #c9a45e;
+  box-shadow: 0 2px 6px rgba(160,110,40,.35), inset 0 0 0 3px rgba(255,250,235,.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1.15;
+}
+.jjn_detail_seal_logo { font-size: 12px; }
+.jjn_detail_seal_t1 { font-size: 7px; color: #6a4a14; font-weight: 600; }
+.jjn_detail_seal_t2 { font-size: 10px; color: #b03020; font-weight: 900; letter-spacing: 1px; }
+.jjn_detail_seal_t3 { font-size: 8px; color: #6a4a14; font-weight: 700; }
+.jjn_detail_name {
+  flex: 1; min-width: 0;
+  font-size: 17px; font-weight: 800; color: #111;
+  line-height: 1.4;
+}
+.jjn_detail_crown { font-style: normal; font-size: 14px; margin-left: 2px; }
+
+/* 行2：红星 + 评分 + 条数 + 人均 */
+.jjn_detail_score_row {
+  display: flex; align-items: center; gap: 5px;
+  margin-bottom: 5px;
+}
+.jjn_detail_stars { color: #ff3b1f; font-size: 13px; letter-spacing: 1px; }
+.jjn_detail_rating { color: #ff4d1f; font-size: 16px; font-weight: 900; }
+.jjn_detail_reviews { font-size: 12px; color: #555; }
+.jjn_detail_price { margin-left: auto; font-size: 12px; color: #333; }
+.jjn_detail_price b { color: #111; font-size: 15px; font-weight: 800; }
+
+/* 行3：维度 + 右侧chips */
+.jjn_detail_dim_row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 7px;
+}
+.jjn_detail_dim {
+  font-size: 12px; color: #666;
+  display: flex; gap: 10px;
+}
+.jjn_detail_dim_chips { display: flex; gap: 4px; }
+/* 通用灰 chip */
+.jjn_detail_chip {
+  background: #f4f4f6;
+  color: #555;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* 行4：标签行（浅红胶囊） */
+.jjn_detail_tags {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-bottom: 10px;
+}
+.jjn_detail_tag {
+  background: #fff1ea;
+  color: #ff5a1f;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.jjn_detail_tag_arrow { color: #996a33; background: #fdf3e3; }
+
+/* 行5-8：营业/收录/地址/距离 */
+.jjn_detail_meta_row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 2px 0;
+  font-size: 13px; color: #333;
+}
+.jjn_detail_meta_label { flex-shrink: 0; font-weight: 700; }
+.jjn_detail_label_green { color: #2ba245; }
+.jjn_detail_meta_value { flex: 1; min-width: 0; }
+.jjn_detail_meta_more { color: #bbb; font-size: 12px; text-decoration: none; flex-shrink: 0; }
+.jjn_detail_fac_chips {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  padding: 5px 0 8px;
+}
+.jjn_detail_addr_row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 4px 0;
+}
+.jjn_detail_addr {
+  flex: 1; min-width: 0;
+  font-size: 13px; color: #333;
+  line-height: 1.55;
+}
+.jjn_detail_tolls { display: flex; gap: 8px; flex-shrink: 0; }
+.jjn_detail_toll {
+  width: 48px; height: 44px;
+  background: #f7f7f9;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  font-size: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.jjn_detail_toll i {
+  font-style: normal;
+  font-size: 10px; color: #666;
+  margin-top: 1px;
+}
+.jjn_detail_toll:active { background: #efeff2; }
+.jjn_detail_walk {
+  font-size: 11px; color: #999;
+  padding: 2px 0 6px;
+}
+
+/* ===== 排队独立行 ===== */
+.jjn_detail_queue {
+  background: #fff;
+  margin-top: 8px;
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.jjn_detail_queue_icn {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b57bff, #8a3ff0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+.jjn_detail_queue_txt { font-size: 14px; font-weight: 700; color: #222; }
+.jjn_detail_queue_right { margin-left: auto; font-size: 12px; color: #999; }
+
+/* ===== Tab（吸顶，优惠/推荐菜/评价） ===== */
+.jjn_detail_tabs {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  display: flex;
+  margin-top: 8px;
+  border-bottom: 1px solid #f0f0f2;
+  padding: 0 10px;
+}
+.jjn_detail_tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px 10px;
+  font-size: 15px; color: #444;
+  position: relative;
+  cursor: pointer;
+}
+.jjn_detail_tab.jjn_detail_tab_active { color: #ff4d1f; font-weight: 800; }
+.jjn_detail_tab.jjn_detail_tab_active::after {
+  content: "";
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 24px; height: 3px; border-radius: 2px;
+  background: #ff4d1f;
+}
+.jjn_detail_tab_sub { font-size: 11px; color: #999; font-weight: 400; }
+
+/* ===== Tab 内容 ===== */
+.jjn_detail_main { padding: 10px 0 10px; }
+.jjn_detail_pane { background: #fff; padding: 12px 12px 14px; }
+.jjn_detail_pane_hide { display: none; }
+.jjn_detail_section_head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.jjn_detail_section_title { font-size: 15px; font-weight: 800; color: #111; }
+.jjn_detail_section_opt { display: flex; gap: 8px; }
+.jjn_detail_opt_item { font-size: 11px; color: #888; }
+
+/* 双列套餐卡（参考图：左右两张） */
+.jjn_detail_dishes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.jjn_detail_dish {
+  border: 1px solid #f0f0f2;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  background: #fff;
+}
+.jjn_detail_dish_cover {
+  position: relative;
+  height: 96px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px;
+  color: rgba(255,255,255,.9);
+  background: linear-gradient(135deg, #b98a5c 0%, #7a4a20 60%, #5c3212 100%);
+}
+.jjn_detail_dish_cover_label {
+  position: absolute; top: 0; left: 0;
+  background: linear-gradient(90deg, #ff4d1f, #ff7a1f);
+  color: #fff;
+  font-size: 9px; font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 0 0 8px 0;
+}
+.jjn_detail_dish_cover_txt {
+  position: absolute; top: 6px; right: 6px;
+  font-size: 8px; color: rgba(255,255,255,.75);
+  text-align: right; line-height: 1.4;
+}
+.jjn_detail_dish_body {
+  padding: 8px 9px 9px;
+  display: flex; flex-direction: column;
+  flex: 1;
+}
+.jjn_detail_dish_name {
+  font-size: 12px; font-weight: 700; color: #222;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jjn_detail_dish_price_row {
+  display: flex; align-items: center;
+  margin-bottom: 5px;
+}
+.jjn_detail_dish_price { color: #ff2d1f; font-weight: 900; }
+.jjn_detail_dish_price .jjn_now { font-size: 16px; }
+.jjn_detail_dish_price .jjn_old {
+  font-size: 11px; color: #bbb; text-decoration: line-through;
+  margin-left: 4px; font-weight: 400;
+}
+.jjn_detail_dish_buy {
+  margin-left: auto;
+  background: linear-gradient(90deg, #ff7a1f, #ff4d1f);
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 13px;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(255,77,31,.35);
+}
+.jjn_detail_dish_buy:active { transform: scale(.95); }
+.jjn_detail_dish_save {
+  display: flex; justify-content: space-between;
+  font-size: 10px;
+}
+.jjn_detail_dish_save .jjn_save_red { color: #ff2d1f; }
+.jjn_detail_dish_save .jjn_sold_gray { color: #999; }
+
+/* 推荐菜 4 宫格 */
+.jjn_detail_recommend {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.jjn_detail_rec_item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  cursor: pointer;
+}
+.jjn_detail_rec_icon {
+  width: 54px; height: 54px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  background: linear-gradient(135deg, #ffd9c2, #ff7a3b);
+  box-shadow: 0 2px 6px rgba(255,122,59,.25);
+}
+.jjn_detail_rec_name {
+  font-size: 11px; color: #333;
+  max-width: 70px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 评价列表 */
+.jjn_detail_review_list { display: flex; flex-direction: column; }
+.jjn_detail_review { padding: 10px 0; border-bottom: 1px solid #f2f2f4; }
+.jjn_detail_review:last-child { border-bottom: none; }
+.jjn_detail_review_head {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 4px;
+}
+.jjn_detail_review_avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffd1b8, #ff7a5c);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff; font-weight: 700;
+}
+.jjn_detail_review_name { font-size: 13px; color: #333; font-weight: 600; }
+.jjn_detail_review_star { color: #ff3b1f; font-size: 11px; }
+.jjn_detail_review_text { font-size: 13px; color: #444; line-height: 1.55; }
+.jjn_detail_review_date { font-size: 11px; color: #bbb; margin-top: 4px; }
+
+/* ===== 底部固定操作栏 ===== */
+.jjn_detail_bottom {
+  position: fixed; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 750px;
+  height: 58px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  display: flex; align-items: center;
+  padding: 0 16px;
+  z-index: 200;
+  box-shadow: 0 -2px 8px rgba(0,0,0,.05);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.jjn_detail_bottom_item {
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 10px; color: #555;
+  width: 58px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.jjn_detail_bottom_icn { font-size: 19px; margin-bottom: 1px; }
+.jjn_detail_bottom_btn {
+  flex: 1; margin-left: 12px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #ff7a1f, #ff4d1f);
+  color: #fff;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(255,77,31,.4);
+  transition: transform .1s;
+}
+.jjn_detail_bottom_btn:active { transform: scale(.98); }
+
+/* ===== 加载遮罩 ===== */
+.jjn_detail_mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500;
+}
+.jjn_detail_mask[hidden] { display: none; }
+.jjn_detail_mask_box {
+  background: rgba(30,30,30,.9);
+  border-radius: 10px;
+  padding: 20px 30px;
+  text-align: center;
+}
+.jjn_detail_mask_spinner {
+  width: 34px; height: 34px;
+  margin: 0 auto 10px;
+  border: 3px solid rgba(255,255,255,.2);
+  border-top-color: #ff4d1f;
+  border-radius: 50%;
+  animation: jjn_spin .9s linear infinite;
+}
+@keyframes jjn_spin { to { transform: rotate(360deg); } }
+.jjn_detail_mask_text { font-size: 13px; color: #fff; }
+
+/* ============================================================
+   补充块（2026-12-09）：列表页分页控件 + 搜索结果页样式
+   ============================================================ */
+
+/* ===== 列表页分页 ===== */
+.jjn_list_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 0 6px;
+}
+.jjn_list_pager_btn {
+  background: #fff;
+  border: 1px solid #e5e5e8;
+  color: #333;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.jjn_list_pager_btn:active { background: #f4f4f6; }
+.jjn_list_pager_btn:disabled { color: #bbb; cursor: default; opacity: .6; }
+.jjn_list_pager_info { font-size: 12px; color: #888; }
+
+/* ===== 搜索结果页 ===== */
+.jjn_sp_body { background: #f5f5f7; }
+
+.jjn_sp_header {
+  position: sticky; top: 0; z-index: 120;
+  background: #fff;
+  padding: 10px 10px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid #f0f0f2;
+}
+.jjn_sp_form {
+  flex: 1;
+  display: flex; align-items: center;
+  background: #f2f2f4;
+  border-radius: 99px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid transparent;
+  transition: border-color .15s, background .15s;
+}
+.jjn_sp_form:focus-within { border-color: #ff4d1f; background: #fff; }
+.jjn_sp_form_icon { color: #999; font-size: 13px; margin-right: 6px; }
+.jjn_sp_form_input {
+  flex: 1; min-width: 0;
+  border: none; outline: none; background: transparent;
+  font-size: 13px; color: #333;
+}
+.jjn_sp_form_input::placeholder { color: #bbb; }
+.jjn_sp_form_btn {
+  background: #ff4d1f;
+  color: #fff;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 14px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.jjn_sp_form_btn:active { background: #e03e14; }
+
+.jjn_sp_main { padding: 0 12px 20px; }
+
+.jjn_sp_section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.jjn_sp_section_head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.jjn_sp_section_title { font-size: 14px; font-weight: 700; color: #222; }
+.jjn_sp_section_title i { font-style: normal; color: #ff4d1f; }
+.jjn_sp_section_clear { font-size: 12px; color: #999; cursor: pointer; }
+.jjn_sp_section_clear:active { color: #ff4d1f; }
+
+.jjn_sp_tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.jjn_sp_tag {
+  font-size: 12px; color: #333;
+  background: #f4f4f6;
+  padding: 6px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.jjn_sp_tag:active { background: #ffece5; color: #ff4d1f; }
+
+.jjn_sp_result {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 12px 6px;
+  margin-top: 12px;
+}
+.jjn_sp_result_head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f2f2f4;
+}
+.jjn_sp_result_count { font-size: 11px; color: #999; }
+
+.jjn_sp_empty {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+.jjn_sp_empty_box {
+  width: 72px; height: 72px;
+  margin: 0 auto 10px;
+  background: linear-gradient(135deg, #ffe5a8, #ffb56e);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+}
+.jjn_sp_empty_text { font-size: 13px; color: #999; }
+
+

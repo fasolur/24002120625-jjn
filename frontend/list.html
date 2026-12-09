@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 栏目/列表页（二级页面，按参考图 1:1 还原的大众点评榜单页）
+  ★ 数据：GET /api/shop/list?category_id=1&page=N（美食榜单，真实分页）
+  ★ 交互：菜系 Tab 前端过滤（搜索过滤）、榜单 Tab 切换、卡片点击跳详情、
+          底部分页（上一页/下一页）、返回顶部、header 滚动变色
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>大众点评榜单 · 大连</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+</head>
+
+<body class="jjn_body jjn_list_body">
+
+  <!-- ========== 页头：‹ + 大连▾黑chip + 右侧图标组 ========== -->
+  <header class="jjn_list_header" id="jjn_list_header">
+    <a class="jjn_list_back" href="home.html" aria-label="返回">‹</a>
+    <span class="jjn_list_city">大连<span class="jjn_caret">▾</span></span>
+    <span class="jjn_list_tools">
+      <a class="jjn_list_tool" href="search.html" aria-label="搜索">
+        <span class="jjn_list_tool_icn">🔍</span>
+        <span class="jjn_list_tool_txt">搜索</span>
+      </a>
+      <span class="jjn_list_tool">
+        <span class="jjn_list_tool_icn">🗺️</span>
+        <span class="jjn_list_tool_txt">地图</span>
+      </span>
+      <span class="jjn_list_tool jjn_list_tool_more">⋯</span>
+    </span>
+  </header>
+
+  <!-- ========== 榜单 Banner（居中 + 拱形橙光） ========== -->
+  <section class="jjn_list_banner">
+    <div class="jjn_list_banner_logo_row">
+      <span class="jjn_list_banner_wreath">🌿</span>
+      <span class="jjn_list_banner_logo">👥</span>
+      <span class="jjn_list_banner_name">大众点评</span>
+      <span class="jjn_list_banner_badge">榜单</span>
+      <span class="jjn_list_banner_wreath jjn_list_banner_wreath_r">🌿</span>
+    </div>
+    <div class="jjn_list_banner_slogan">9亿人跟着去的吃喝玩乐指南</div>
+    <div class="jjn_list_banner_desc">公正不收费 · 依托消费者浏览行为和真实评价得出</div>
+    <button class="jjn_list_banner_btn" type="button">评选规则 ▾</button>
+  </section>
+
+  <!-- ========== 菜系 Tab（全部美食=橙块+三角，点击前端过滤） ========== -->
+  <nav class="jjn_list_cattabs">
+    <div class="jjn_list_cattabs_inner" id="jjn_list_cattabs">
+      <!-- JS 渲染 -->
+    </div>
+  </nav>
+
+  <!-- ========== 区域 + 榜单 Tab（吸顶） ========== -->
+  <nav class="jjn_list_subtabs" id="jjn_list_subtabs">
+    <span class="jjn_list_subtab_city">旅顺口区<span class="jjn_caret">▾</span></span>
+    <div class="jjn_list_subtabs_scroll">
+      <span class="jjn_list_subtab jjn_list_subtab_active" data-tab="must">必吃榜</span>
+      <span class="jjn_list_subtab" data-tab="hot">热门榜</span>
+      <span class="jjn_list_subtab" data-tab="good">好评榜</span>
+      <span class="jjn_list_subtab" data-tab="taste">口味榜</span>
+    </div>
+  </nav>
+
+  <!-- ========== 主体：TOP 排行卡片 + 分页 ========== -->
+  <main class="jjn_list_main">
+    <div id="jjn_list_loading" class="jjn_list_loading">加载中...</div>
+    <div id="jjn_list_error" class="jjn_list_error" hidden></div>
+    <div id="jjn_list_grid" class="jjn_list_grid"><!-- JS 渲染 --></div>
+
+    <!-- 分页控件（真实接口分页） -->
+    <div class="jjn_list_pager" id="jjn_list_pager">
+      <button class="jjn_list_pager_btn" id="jjn_list_pager_prev" type="button">‹ 上一页</button>
+      <span class="jjn_list_pager_info" id="jjn_list_pager_info">第 1 / 1 页</span>
+      <button class="jjn_list_pager_btn" id="jjn_list_pager_next" type="button">下一页 ›</button>
+    </div>
+
+    <div id="jjn_list_end" class="jjn_endmark" hidden>—— 我是有底线的 ——</div>
+  </main>
+
+  <!-- 返回顶部 -->
+  <div id="jjn_back_top" class="jjn_back_top" title="返回顶部">↑</div>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="jjn_footer">
+    <p>© 2026 大连东软信息学院 · 大众点评（模仿）</p>
+    <p>冀佳宁 · 24002120625</p>
+  </footer>
+
+  <script src="js/jjn_listpage.js"></script>
+</body>
+</html>

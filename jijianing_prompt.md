@@ -195,3 +195,14 @@
   - `routes/index.js` 挂载 reviewRouter；重启后端实测 shop_id=1 返回 3 条 ✓
   - `frontend/js/jjn_detail.js`：评价 Tab 改 fetch /api/review/list，失败回退 mock；UTC 时间转本地格式化
   - 追加 jjn_database.md 第9节（建表 SQL+INSERT）、jjn_interface.md 第12节
+
+## 2026-12-09（五）list.html 正式列表页 + search.html 回归搜索结果页
+- **大模型**：GLM-5.3-Flash
+- **提示词全文**：
+> 按既定顺序执行第④步：补 list.html（必选页面清单缺项），search.html 回归搜索结果页并接真实搜索接口。
+- **产出与修改**：
+  - **list.html 新建**：榜单卡片列表页（页面结构从 search.html 迁移），新增底部真实分页控件；`jjn_listpage.js` 新建：全部美食走 /api/shop/list?category_id=1&page=N&size=6 服务端分页，指定菜系（东北菜/农家菜/小吃...）按 cuisine_tag 前端过滤 + 本地分页（搜索过滤交互）
+  - **search.html 重写**为搜索结果页：搜索框（空值校验）+ 搜索历史（localStorage 最多10条可清空）+ 大家都在搜 + 结果列表（复用榜单卡片样式）+ 结果分页 + 空状态；`jjn_search.js` 重写：fetch /api/shop/search?kw&page，URL 带 ?kw 自动搜索
+  - CSS 追加分页控件（.jjn_list_pager_*）与搜索结果页（.jjn_sp_*）样式
+  - index.html 骨架页：启用 list.html 入口，search.html 描述改回"搜索结果页"
+  - 验证：list.html / search.html / jjn_listpage.js 均 200；分页接口 page=2&size=6 返回第7-8条 ✓

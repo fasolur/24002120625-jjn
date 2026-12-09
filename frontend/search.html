@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <!--
   姓名：冀佳宁 | 学号：24002120625
-  时间：2026-12-09 | 大模型：Trae
-  ★ 大众点评风格搜索结果页（按参考图 1:1 还原）
-  ★ 结构：顶部返回 + 搜索框 → 搜索发现（双列关键词） → 点评热点（12 条热度榜单）
-  ★ 交互：搜索提交、搜索历史（localStorage）、返回顶部、滚动高亮
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 搜索结果页（接真实搜索接口 GET /api/shop/search?kw=xxx&page=N）
+  ★ 结构：顶部返回 + 搜索框（输入+搜索按钮）
+         → 搜索历史（localStorage，最多10条，可清空）
+         → 搜索发现（点击即搜）
+         → 搜索结果列表（复用榜单卡片样式 + 分页）
+  ★ 交互：表单校验（空值提示）、搜索历史、结果分页、返回顶部
 -->
 <html lang="zh-CN">
 <head>
@@ -12,66 +15,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>搜索 · 大众点评（模仿）</title>
   <link rel="stylesheet" href="css/jianingji.css" />
-  <link rel="stylesheet" href="fonts/iconfont.css" />
 </head>
 
-<body class="jjn_body jjn_search_body">
+<body class="jjn_body jjn_sp_body">
 
-  <!-- ========== 页头 ========== -->
-  <header class="jjn_search_header">
-    <a class="jjn_search_back" href="home.html" aria-label="返回">‹</a>
-
-    <form class="jjn_search_box" id="jjn_search_form" autocomplete="off">
-      <span class="jjn_search_box_icon">🔍</span>
-      <input
-        id="jjn_search_input"
-        class="jjn_search_box_input"
-        type="search"
-        placeholder="黄泥川农家全羊旅顺"
-        value=""
-        maxlength="40"
-      />
-      <span class="jjn_search_box_cam">📷</span>
-      <button type="submit" class="jjn_search_box_btn">搜索</button>
+  <!-- ========== 页头：返回 + 搜索框 ========== -->
+  <header class="jjn_sp_header">
+    <a class="jjn_list_back" href="home.html" aria-label="返回">‹</a>
+    <form class="jjn_sp_form" id="jjn_sp_form" autocomplete="off">
+      <span class="jjn_sp_form_icon">🔍</span>
+      <input id="jjn_sp_input" class="jjn_sp_form_input" type="search" placeholder="搜索商户 / 菜系 / 地址" maxlength="40" />
+      <button type="submit" class="jjn_sp_form_btn">搜索</button>
     </form>
   </header>
 
   <!-- ========== 主体 ========== -->
-  <main class="jjn_search_main">
+  <main class="jjn_sp_main">
 
-    <!-- 搜索历史（有历史才显示） -->
-    <section class="jjn_search_section" id="jjn_history_section" hidden>
-      <div class="jjn_search_section_head">
-        <span class="jjn_search_section_title">搜索历史</span>
-        <span class="jjn_search_section_clear" id="jjn_history_clear">✕ 清空</span>
+    <!-- 搜索历史 -->
+    <section class="jjn_sp_section" id="jjn_sp_history" hidden>
+      <div class="jjn_sp_section_head">
+        <span class="jjn_sp_section_title">搜索历史</span>
+        <span class="jjn_sp_section_clear" id="jjn_sp_history_clear">✕ 清空</span>
       </div>
-      <div class="jjn_search_tags" id="jjn_history_tags"></div>
+      <div class="jjn_sp_tags" id="jjn_sp_history_tags"></div>
     </section>
 
     <!-- 搜索发现 -->
-    <section class="jjn_search_section">
-      <div class="jjn_search_section_head">
-        <span class="jjn_search_section_title">搜索发现</span>
-        <span class="jjn_search_section_more">
-          <span>换一换</span>
-          <span class="jjn_search_section_refresh">⟳</span>
-        </span>
+    <section class="jjn_sp_section" id="jjn_sp_discover_section">
+      <div class="jjn_sp_section_head">
+        <span class="jjn_sp_section_title">大家都在搜</span>
       </div>
-      <ul class="jjn_search_discover" id="jjn_search_discover">
-        <!-- 由 JS 渲染 2 列发现关键词 -->
-      </ul>
+      <div class="jjn_sp_tags" id="jjn_sp_discover"></div>
     </section>
 
-    <!-- 点评热点榜单 -->
-    <section class="jjn_search_hot">
-      <div class="jjn_search_hot_head">
-        <span class="jjn_search_hot_flame">🔥</span>
-        <span class="jjn_search_hot_title">点评热点</span>
+    <!-- 搜索结果 -->
+    <section class="jjn_sp_result" id="jjn_sp_result" hidden>
+      <div class="jjn_sp_result_head">
+        <span class="jjn_sp_section_title">「<i id="jjn_sp_kw_echo"></i>」的搜索结果</span>
+        <span class="jjn_sp_result_count" id="jjn_sp_result_count"></span>
       </div>
-      <ol class="jjn_search_hot_list" id="jjn_search_hot_list">
-        <!-- 由 JS 渲染 -->
-      </ol>
+      <div id="jjn_sp_result_grid" class="jjn_list_grid"><!-- 复用榜单卡片样式 --></div>
+      <div class="jjn_list_pager" id="jjn_sp_pager">
+        <button class="jjn_list_pager_btn" id="jjn_sp_pager_prev" type="button">‹ 上一页</button>
+        <span class="jjn_list_pager_info" id="jjn_sp_pager_info">第 1 / 1 页</span>
+        <button class="jjn_list_pager_btn" id="jjn_sp_pager_next" type="button">下一页 ›</button>
+      </div>
     </section>
+
+    <!-- 空状态 -->
+    <div class="jjn_sp_empty" id="jjn_sp_empty" hidden>
+      <div class="jjn_sp_empty_box">🔍</div>
+      <div class="jjn_sp_empty_text">未找到相关商家，换个关键词试试</div>
+    </div>
 
   </main>
 
@@ -83,9 +79,6 @@
     <p>© 2026 大连东软信息学院 · 大众点评（模仿）</p>
     <p>冀佳宁 · 24002120625</p>
   </footer>
-
-  <!-- 搜索结果遮罩弹层（轻量搜索结果列表） -->
-  <div id="jjn_search_mask" class="jjn_search_mask" hidden></div>
 
   <script src="js/jjn_search.js"></script>
 </body>
