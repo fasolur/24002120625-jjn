@@ -290,7 +290,7 @@ html, body {
   position: fixed; bottom: 0; left: 50%;
   transform: translateX(-50%);
   width: 100%; max-width: 750px;
-  height: 58px;
+  height: 50px;
   background: #fff;
   border-top: 1px solid #eee;
   display: flex;
@@ -307,7 +307,7 @@ html, body {
 }
 .jjn_tabbar_item.jjn_tabbar_active { color: #ff4d4d; }
 .jjn_tabbar_icon { font-size: 20px; margin-bottom: 2px; line-height: 1; }
-.jjn_tabbar_center { margin-top: -14px; }
+.jjn_tabbar_center { margin-top: -10px; }
 .jjn_tabbar_plus {
   width: 42px; height: 42px; border-radius: 50%;
   background: #ff4d4d;
@@ -316,3 +316,275 @@ html, body {
   font-size: 24px; font-weight: 300;
   box-shadow: 0 4px 10px rgba(255,77,77,.35);
 }
+
+/* ============================================================
+   Profile / 我的 页面专用样式（2026-12-07 新增）
+   结构：用户信息卡 → 生活家计划 Banner → 打卡足迹/评友中心 → 功能宫格(2行) → 发布笔记条 → Tab → 空状态盒子 → 底部 TabBar
+   ============================================================ */
+
+/* 顶部用户信息区域（浅橙渐变底） */
+.jjn_pro_header {
+  background: linear-gradient(180deg, #fff4e8 0%, #fff8f0 45%, #f2f2f4 100%);
+  padding: 18px 16px 14px;
+}
+
+.jjn_pro_user {
+  display: flex; align-items: center; gap: 16px;
+}
+.jjn_pro_avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, #ffc9b3, #ff7a5c);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; color: #fff;
+  box-shadow: 0 2px 8px rgba(255,122,92,.3);
+  flex-shrink: 0;
+}
+.jjn_pro_user_body { flex: 1; min-width: 0; }
+.jjn_pro_name {
+  font-size: 16px; font-weight: 700; color: #222;
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 6px;
+}
+.jjn_pro_name .jjn_pro_edit {
+  font-size: 11px; color: #ff4d4d;
+  background: #ffeae6;
+  padding: 2px 6px; border-radius: 8px;
+  font-weight: 500;
+}
+.jjn_pro_stats {
+  margin-top: 4px;
+  font-size: 12px; color: #888;
+}
+.jjn_pro_stats span { margin-right: 10px; }
+.jjn_pro_stats .jjn_pro_num { color: #333; font-weight: 600; }
+
+.jjn_pro_user_tools {
+  display: flex; gap: 14px;
+  color: #333; font-size: 18px;
+}
+.jjn_pro_user_tools .jjn_pro_tool { opacity: .75; }
+
+/* 生活家计划 Banner */
+.jjn_pro_banner {
+  margin: 14px 15px 0;
+  height: 80px;
+  border-radius: 12px;
+  padding: 0 15px;
+  background: linear-gradient(135deg, #ff7a3b 0%, #ff4d4d 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.jjn_pro_banner::before {
+  content: "";
+  position: absolute; top: -20px; right: -20px;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: rgba(255,255,255,.12);
+}
+.jjn_pro_banner::after {
+  content: "";
+  position: absolute; bottom: -30px; right: 40px;
+  width: 70px; height: 70px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.jjn_pro_banner_title {
+  font-size: 20px; font-weight: 800;
+  letter-spacing: 1px;
+  position: relative;
+  display: flex; align-items: center; gap: 4px;
+}
+.jjn_pro_banner_title::before,
+.jjn_pro_banner_title::after {
+  content: "✦";
+  font-size: 14px; opacity: .85;
+  font-weight: 400;
+}
+.jjn_pro_banner_sub {
+  font-size: 12px; opacity: .9; margin-top: 4px;
+}
+.jjn_pro_banner_btns {
+  position: absolute; right: 14px; top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  z-index: 1;
+}
+.jjn_pro_banner_btn {
+  background: #fff; color: #ff4d4d;
+  font-size: 12px; font-weight: 700;
+  padding: 6px 12px; border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.jjn_pro_banner_privacy {
+  font-size: 10px; color: rgba(255,255,255,.75);
+  margin-top: 6px;
+}
+
+/* 打卡足迹 + 评友中心（2 列白色卡片） */
+.jjn_pro_twocol {
+  background: #fff;
+  margin: 0 15px 6px;
+  padding: 15px;
+  display: flex;
+  gap: 10px;
+  border-radius: 10px;
+}
+.jjn_pro_col {
+  flex: 1 1 0;
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.jjn_pro_col:active { transform: scale(.97); }
+.jjn_pro_col_title {
+  font-size: 14px; font-weight: 700; color: #222;
+  margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.jjn_pro_col_title .jjn_pro_arrow {
+  font-size: 12px; color: #bbb; font-weight: 400;
+}
+.jjn_pro_col_body {
+  display: flex; align-items: center; gap: 8px;
+}
+.jjn_pro_col_icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg,#ffd1b8,#ff9a7b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.jjn_pro_col_icon.jjn_pro_icon_blue { background: linear-gradient(135deg,#bfe2ff,#6bb8ff); }
+.jjn_pro_col_text {
+  font-size: 12px; color: #666; line-height: 1.4;
+}
+.jjn_pro_col_text .jjn_pro_hi { color: #333; font-weight: 600; font-size: 13px; display: block; margin-bottom: 2px; }
+
+/* 功能宫格（4 列网格，两行） */
+.jjn_pro_grid {
+  background: #fff;
+  margin: 0 15px 6px;
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 20px;
+}
+.jjn_pro_grid_item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 4px 0;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.jjn_pro_grid_item:active { transform: scale(.9); }
+.jjn_pro_grid_icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 5px;
+  position: relative;
+}
+.jjn_pro_grid_badge {
+  position: absolute; top: -4px; right: -6px;
+  background: #ff4d4d; color: #fff;
+  font-size: 9px; padding: 1px 5px; border-radius: 8px;
+  font-weight: 700;
+}
+.jjn_pro_grid_label { font-size: 11px; color: #444; }
+.jjn_pro_grid_dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ff4d4d;
+  position: absolute; top: 0; right: 6px;
+}
+
+/* 发布笔记条 */
+.jjn_pro_publish {
+  background: #fff;
+  margin-bottom: 6px;
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.jjn_pro_publish_text {
+  flex: 1;
+  font-size: 14px; color: #333; font-weight: 500;
+}
+.jjn_pro_publish_btn {
+  background: #ff4d4d; color: #fff;
+  border: none;
+  font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 14px;
+  cursor: pointer;
+}
+
+/* Tab（动态/评价/笔记/口袋专辑） */
+.jjn_pro_tabs {
+  background: #fff;
+  display: flex;
+  padding: 0 12px;
+  border-bottom: 1px solid #f2f2f4;
+  position: sticky; top: 0; z-index: 10;
+}
+.jjn_pro_tab {
+  position: relative;
+  padding: 12px 14px 10px;
+  font-size: 14px; color: #888;
+  cursor: pointer;
+}
+.jjn_pro_tab_active {
+  color: #222; font-weight: 700;
+}
+.jjn_pro_tab_active::after {
+  content: "";
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 22px; height: 3px; border-radius: 2px;
+  background: #ff4d4d;
+}
+.jjn_pro_search_icn {
+  margin-left: auto; align-self: center;
+  font-size: 16px; color: #888;
+  padding: 8px 4px;
+}
+
+/* 空状态盒子 */
+.jjn_pro_empty {
+  background: #fff;
+  padding: 60px 20px 30px;
+  text-align: center;
+}
+.jjn_pro_empty_box {
+  width: 130px; height: 100px; margin: 0 auto;
+  background: linear-gradient(135deg,#ffe0b2,#ffb56e);
+  border-radius: 14px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 54px;
+}
+.jjn_pro_empty_box::before {
+  content: "";
+  position: absolute;
+  border: 1px dashed #ffffff80;
+  inset: 6px; border-radius: 10px;
+}
+.jjn_pro_empty_text {
+  font-size: 13px; color: #999; margin-top: 20px;
+}
+
+/* 返回顶部 */
+.jjn_back_top {
+  position: fixed; bottom: 80px; right: 14px;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  display: flex; align-items: center; justify-content: center;
+  color: #666; font-size: 16px;
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+  z-index: 50;
+}
+.jjn_back_top_show { opacity: 1; pointer-events: auto; }

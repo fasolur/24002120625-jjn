@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-07 | 大模型：Trae
+  大众点评 - 我的（个人中心）· 按移动端截图 1:1 还原
+  ★ 结构：用户信息卡 + 生活家计划 Banner + 打卡足迹/评友中心 + 功能宫格(2行 8格)
+          + 发布笔记条 + Tab(动态/评价/笔记/口袋专辑) + 空状态盒子 + 底部 TabBar
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我的 · 大众点评</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+</head>
+<body class="jjn_body">
+
+  <!-- ========== 顶部 用户信息区 ========== -->
+  <header class="jjn_pro_header">
+
+    <div class="jjn_pro_user">
+      <div class="jjn_pro_avatar">🌸</div>
+      <div class="jjn_pro_user_body">
+        <div class="jjn_pro_name">
+          <span>点小平3632770049</span>
+          <span class="jjn_pro_edit">👤 1</span>
+        </div>
+        <div class="jjn_pro_stats">
+          <span><span class="jjn_pro_num">粉丝 0</span></span>
+          <span>关注 0</span>
+          <span>获赞 0</span>
+        </div>
+      </div>
+      <div class="jjn_pro_user_tools">
+        <span class="jjn_pro_tool">🎧</span>
+        <span class="jjn_pro_tool">⚙️</span>
+      </div>
+    </div>
+
+    <!-- 生活家计划 Banner -->
+    <div class="jjn_pro_banner">
+      <div class="jjn_pro_banner_title">生活家计划</div>
+      <div class="jjn_pro_banner_sub">12项精选权益 为你而备</div>
+      <div class="jjn_pro_banner_btns">
+        <button class="jjn_pro_banner_btn">抢先体验</button>
+        <div class="jjn_pro_banner_privacy">点击代表同意《大众点评隐私政策》</div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ========== 主体 ========== -->
+  <main>
+
+    <!-- 打卡足迹 + 评友中心 两列卡片 -->
+    <section class="jjn_pro_twocol">
+      <div class="jjn_pro_col">
+        <div class="jjn_pro_col_title">
+          <span>打卡足迹</span>
+          <span class="jjn_pro_arrow">›</span>
+        </div>
+        <div class="jjn_pro_col_body">
+          <div class="jjn_pro_col_icon">📍</div>
+          <div class="jjn_pro_col_text">
+            <span class="jjn_pro_hi">开启打卡时光</span>
+            <span>标记值得的时刻</span>
+          </div>
+        </div>
+      </div>
+      <div class="jjn_pro_col">
+        <div class="jjn_pro_col_title">
+          <span>评友中心</span>
+          <span class="jjn_pro_arrow">›</span>
+        </div>
+        <div class="jjn_pro_col_body">
+          <div class="jjn_pro_col_icon jjn_pro_icon_blue">💬</div>
+          <div class="jjn_pro_col_text">
+            <span class="jjn_pro_hi">Lv 等级待解锁</span>
+            <span>写评价升级至Lv1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能宫格 第 1 行 -->
+    <nav class="jjn_pro_grid" id="jjn_pro_grid_row1">
+      <div class="jjn_pro_grid_item" data-name="订单">
+        <div class="jjn_pro_grid_icon">📒</div>
+        <div class="jjn_pro_grid_label">订单</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="收藏">
+        <div class="jjn_pro_grid_icon">⭐</div>
+        <div class="jjn_pro_grid_label">收藏</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="待评价">
+        <div class="jjn_pro_grid_icon">💬</div>
+        <span class="jjn_pro_grid_dot"></span>
+        <div class="jjn_pro_grid_label">待评价</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="最近浏览">
+        <div class="jjn_pro_grid_icon">🕐</div>
+        <div class="jjn_pro_grid_label">最近浏览</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="卡券">
+        <div class="jjn_pro_grid_icon">🎫</div>
+        <div class="jjn_pro_grid_label">卡券</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="钱包">
+        <div class="jjn_pro_grid_icon">💳</div>
+        <div class="jjn_pro_grid_label">钱包</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="免费试">
+        <div class="jjn_pro_grid_icon">
+          <span>🎁</span>
+          <span class="jjn_pro_grid_badge">0元</span>
+        </div>
+        <div class="jjn_pro_grid_label">免费试</div>
+      </div>
+      <div class="jjn_pro_grid_item" data-name="大众评审">
+        <div class="jjn_pro_grid_icon">🔨</div>
+        <div class="jjn_pro_grid_label">大众评审</div>
+      </div>
+    </nav>
+
+    <!-- 发布笔记条 -->
+    <section class="jjn_pro_publish">
+      <div class="jjn_pro_publish_text">发布你的第一篇笔记</div>
+      <button class="jjn_pro_publish_btn" id="jjn_pro_publish_btn">✏️ 发笔记</button>
+    </section>
+
+    <!-- Tab -->
+    <div class="jjn_pro_tabs" id="jjn_pro_tabs">
+      <div class="jjn_pro_tab jjn_pro_tab_active" data-tab="dynamic">动态</div>
+      <div class="jjn_pro_tab" data-tab="review">评价</div>
+      <div class="jjn_pro_tab" data-tab="note">笔记</div>
+      <div class="jjn_pro_tab" data-tab="album">口袋专辑</div>
+      <span class="jjn_pro_search_icn">🔍</span>
+    </div>
+
+    <!-- 空状态 -->
+    <section class="jjn_pro_empty">
+      <div class="jjn_pro_empty_box">📦</div>
+      <div class="jjn_pro_empty_text">快来发布你的第 1 条笔记吧~</div>
+    </section>
+
+  </main>
+
+  <!-- 返回顶部 -->
+  <div class="jjn_back_top" id="jjn_back_top" title="返回顶部">↑</div>
+
+  <!-- ========== 底部 Footer ========== -->
+  <footer class="jjn_footer">
+    <span>© 2026 冀佳宁 · 24002120625 · 大众点评 三级项目</span>
+  </footer>
+
+  <!-- ========== 底部 Tab Bar ========== -->
+  <nav class="jjn_tabbar">
+    <div class="jjn_tabbar_item">
+      <span class="jjn_tabbar_icon">🏠</span><span>首页</span>
+    </div>
+    <div class="jjn_tabbar_item">
+      <span class="jjn_tabbar_icon">🗺️</span><span>地图</span>
+    </div>
+    <div class="jjn_tabbar_item jjn_tabbar_center">
+      <span class="jjn_tabbar_icon jjn_tabbar_plus">＋</span>
+    </div>
+    <div class="jjn_tabbar_item">
+      <span class="jjn_tabbar_icon">💬</span><span>消息</span>
+    </div>
+    <div class="jjn_tabbar_item jjn_tabbar_active">
+      <span class="jjn_tabbar_icon">👤</span><span>我的</span>
+    </div>
+  </nav>
+
+  <script src="js/jjn_profile.js"></script>
+</body>
+</html>
