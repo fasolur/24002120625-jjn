@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 地图页（按参考图 1:1 还原）：
+     顶部搜索框 + 分类chips(推荐=橙底选中) + CSS 手绘地图(道路/水域/绿地/POI标记)
+     + 必吃榜红标 + 3.5分食堂橙pill + 蓝色定位点 + 右侧悬浮按钮(必吃榜/收藏/定位)
+     + 底部抽屉：筛选chips(附近/筛选/4.5分以上/新店) + 真实商户卡(GET /api/shop/list)
+  ★ 底部 5 Tab 导航（共享 jjn_tabbar.js，当前=地图）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>地图 · 大众点评（模仿）</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+</head>
+
+<body class="jjn_body jjn_map_body">
+
+  <!-- ===== CSS 手绘地图层 ===== -->
+  <div class="jjn_map_canvas">
+    <div class="jjn_map_water"></div>
+    <div class="jjn_map_road jjn_map_road1"></div>
+    <div class="jjn_map_road jjn_map_road2"></div>
+    <div class="jjn_map_road jjn_map_road3"></div>
+    <div class="jjn_map_metro jjn_map_metro1">12号线</div>
+
+    <!-- 地名注记 -->
+    <span class="jjn_map_text" style="top:26%;left:44%;">凤凰山</span>
+    <span class="jjn_map_text" style="top:44%;left:6%;">西山</span>
+    <span class="jjn_map_text" style="bottom:26%;right:12%;">黄 泥 川 村</span>
+    <span class="jjn_map_poi_text" style="top:60%;left:36%;">🏫 大连东软信息学院(博川校区)</span>
+
+    <!-- POI 标记 -->
+    <div class="jjn_map_pin" style="top:30%;left:30%;">
+      <span class="jjn_map_pin_round">🍜</span>
+      <span class="jjn_map_pin_label">老妈菜馆</span>
+    </div>
+    <div class="jjn_map_pin" style="top:47%;left:2%;">
+      <span class="jjn_map_pin_must">必吃榜</span>
+      <span class="jjn_map_pin_label jjn_map_pin_label_wide">黄泥川·旅顺羊肉<br>汤·大连地方菜</span>
+    </div>
+    <div class="jjn_map_pin" style="top:70%;left:26%;">
+      <span class="jjn_map_pin_score">3.5分</span>
+      <span class="jjn_map_pin_label">大连东软信息<br>学院E12食堂</span>
+    </div>
+    <!-- 蓝色定位点 -->
+    <div class="jjn_map_locate" style="top:44%;left:56%;"><i></i></div>
+  </div>
+
+  <!-- ===== 顶部：搜索框 + 分类 chips ===== -->
+  <header class="jjn_map_top">
+    <div class="jjn_map_search">
+      <span>🔍</span>
+      <input id="jjn_map_kw" type="search" placeholder="搜索地点、美食、景点等" />
+    </div>
+    <div class="jjn_map_chips">
+      <span class="jjn_map_chip jjn_map_chip_active">🔥 推荐</span>
+      <span class="jjn_map_chip">🍱 美食</span>
+      <span class="jjn_map_chip">🎡 玩乐</span>
+      <span class="jjn_map_chip">☕ 咖啡</span>
+      <span class="jjn_map_chip">🏞️ 景点</span>
+    </div>
+  </header>
+
+  <!-- ===== 右侧悬浮按钮 ===== -->
+  <div class="jjn_map_float">
+    <button class="jjn_map_float_btn" type="button">🥢<i>必吃榜</i></button>
+    <button class="jjn_map_float_btn" type="button">⭐<i>收藏</i></button>
+    <button class="jjn_map_float_btn" type="button" id="jjn_map_locate_btn">🎯<i>定位</i></button>
+  </div>
+
+  <span class="jjn_map_brand">美团地图</span>
+
+  <!-- ===== 底部抽屉：筛选 + 商户卡 ===== -->
+  <section class="jjn_map_drawer">
+    <div class="jjn_map_drawer_handle"></div>
+    <div class="jjn_map_filters">
+      <span class="jjn_map_filter">附近 ▾</span>
+      <span class="jjn_map_filter">筛选 ▾</span>
+      <span class="jjn_map_filter">4.5分以上</span>
+      <span class="jjn_map_filter">新店</span>
+    </div>
+    <div class="jjn_map_cards" id="jjn_map_cards">
+      <div class="jjn_map_loading">加载中...</div>
+    </div>
+  </section>
+
+  <!-- 底部 5 Tab（共享） -->
+  <script src="js/jjn_tabbar.js" data-active="map"></script>
+  <script src="js/jjn_map.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 消息页（按参考图 1:1 还原）：
+     顶部「消息(1) 总 + 添加好友」+ 三个圆形入口(赞/收藏/有帮助、评论和@、新增粉丝)
+     + 活动消息列表项(橙色旗icon + 666元幸运文案 + 13:30 + 红点角标1)
+  ★ 交互：入口点击 toast、活动消息点击进入详情提示并清除红点
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>消息 · 大众点评（模仿）</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+</head>
+
+<body class="jjn_body jjn_msg_body">
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header class="jjn_msg_header">
+    <span class="jjn_msg_title">消息(<i id="jjn_msg_count">1</i>) <b class="jjn_msg_total">总</b></span>
+    <span class="jjn_msg_addfriend">👤 添加好友</span>
+  </header>
+
+  <!-- ===== 三个圆形入口 ===== -->
+  <div class="jjn_msg_entries">
+    <div class="jjn_msg_entry" data-tip="赞/收藏/有帮助">
+      <span class="jjn_msg_entry_icn jjn_msg_icn_like">👍</span>
+      <i>赞/收藏/有帮助</i>
+    </div>
+    <div class="jjn_msg_entry" data-tip="评论和@">
+      <span class="jjn_msg_entry_icn jjn_msg_icn_comment">💬</span>
+      <i>评论和@</i>
+    </div>
+    <div class="jjn_msg_entry" data-tip="新增粉丝">
+      <span class="jjn_msg_entry_icn jjn_msg_icn_fans">👤</span>
+      <i>新增粉丝</i>
+    </div>
+  </div>
+
+  <!-- ===== 活动消息 ===== -->
+  <div class="jjn_msg_list">
+    <div class="jjn_msg_item" id="jjn_msg_activity">
+      <span class="jjn_msg_item_avatar">🚩</span>
+      <div class="jjn_msg_item_body">
+        <b>活动消息</b>
+        <p>你已被系统选中为本期幸运用户，666元…</p>
+      </div>
+      <div class="jjn_msg_item_right">
+        <time>13:30</time>
+        <i class="jjn_msg_item_badge" id="jjn_msg_badge">1</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 5 Tab（共享） -->
+  <script src="js/jjn_tabbar.js" data-active="message"></script>
+  <script src="js/jjn_message.js"></script>
+</body>
+</html>

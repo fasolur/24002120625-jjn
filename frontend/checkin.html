@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  姓名：冀佳宁 | 学号：24002120625
+  时间：2026-12-09 | 大模型：GLM-5.3-Flash
+  ★ 打卡页（按参考图 1:1 还原）：
+     上半地图头部（黄泥川注记）+ 下半白色圆角面板：
+     发笔记/写评价 双卡 + 打卡区(浅蓝底+搜索框+地点单选列表) + 立即打卡橙色大按钮
+  ★ 交互：地点搜索过滤、单选切换、立即打卡（localStorage 记录 + toast）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>打卡 · 大众点评（模仿）</title>
+  <link rel="stylesheet" href="css/jianingji.css" />
+</head>
+
+<body class="jjn_body jjn_ck_body">
+
+  <!-- ===== 上半：地图头部 ===== -->
+  <header class="jjn_ck_header">
+    <div class="jjn_ck_header_map">
+      <span class="jjn_ck_header_metro">12号线</span>
+      <span class="jjn_ck_header_text" style="top:30%;left:52%;">凤凰山</span>
+      <span class="jjn_ck_header_text" style="bottom:12%;right:16%;">黄泥川</span>
+    </div>
+    <div class="jjn_ck_header_search">
+      <span>🔍</span>
+      <input type="search" placeholder="搜索地点、美食、景点等" readonly />
+    </div>
+  </header>
+
+  <!-- ===== 下半：白色圆角面板 ===== -->
+  <main class="jjn_ck_panel">
+
+    <!-- 发笔记 / 写评价 双卡 -->
+    <div class="jjn_ck_actions">
+      <div class="jjn_ck_action" id="jjn_ck_note">
+        <span class="jjn_ck_action_icn">📷</span>
+        <div class="jjn_ck_action_txt"><b>发笔记</b><i>分享经验见闻</i></div>
+      </div>
+      <div class="jjn_ck_action" id="jjn_ck_review">
+        <span class="jjn_ck_action_icn">✏️</span>
+        <div class="jjn_ck_action_txt"><b>写评价</b><i>写下真实体验</i></div>
+      </div>
+    </div>
+
+    <!-- 打卡区 -->
+    <section class="jjn_ck_box">
+      <div class="jjn_ck_box_head">
+        <b>打卡</b>
+        <span>留下值得记住的时刻</span>
+        <i class="jjn_ck_box_pin">📍</i>
+      </div>
+
+      <div class="jjn_ck_search">
+        <span>🔍</span>
+        <input id="jjn_ck_kw" type="search" placeholder="搜索" />
+      </div>
+
+      <!-- 地点单选列表（JS 渲染，支持过滤） -->
+      <div class="jjn_ck_list" id="jjn_ck_list"></div>
+      <div class="jjn_ck_end">- 没有更多了 -</div>
+    </section>
+
+    <button class="jjn_ck_submit" id="jjn_ck_submit" type="button">立即打卡</button>
+  </main>
+
+  <!-- 底部 5 Tab（共享） -->
+  <script src="js/jjn_tabbar.js" data-active="checkin"></script>
+  <script src="js/jjn_checkin.js"></script>
+</body>
+</html>
