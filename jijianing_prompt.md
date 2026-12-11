@@ -266,3 +266,5 @@
 | 2026-12-11 | 改图二对应不一样的内容（profile.html 个人中心对比参考图） | GLM-5.3-Flash | 用户名一行+粉色徽章、生活家计划Banner改浅底橙字修复文字重叠、打卡/评友图标改黄色文案不断行，浏览器验证 PASS |
 
 | 2026-12-11 | 项目目录结构截图 帮我截屏这个 | GLM-5.3-Flash | 生成排除 node_modules/.git 的目录树预览页，Edge 无头截图 900x2704 存为 project-structure.png |
+
+| 2026-12-11 | 数据库表与测试数据 我需要这个的截屏 我在哪里打开然后截屏 | GLM-5.3-Flash | 临时Node脚本查库导出4张表(jjn_category/review/shop/user)结构与测试数据，Edge无头截图存为 database-preview.png |
