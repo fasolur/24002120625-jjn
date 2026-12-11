@@ -345,12 +345,15 @@ html, body {
   font-size: 16px; font-weight: 700; color: #222;
   display: flex; align-items: center; gap: 8px;
   margin-bottom: 6px;
+  white-space: nowrap;
 }
+.jjn_pro_name_txt { overflow: hidden; text-overflow: ellipsis; }
 .jjn_pro_name .jjn_pro_edit {
-  font-size: 11px; color: #ff4d4d;
-  background: #ffeae6;
+  font-size: 11px; color: #ff6f9c;
+  background: #ffeef3;
   padding: 2px 6px; border-radius: 8px;
   font-weight: 500;
+  flex-shrink: 0;
 }
 .jjn_pro_stats {
   margin-top: 4px;
@@ -365,14 +368,14 @@ html, body {
 }
 .jjn_pro_user_tools .jjn_pro_tool { opacity: .75; }
 
-/* 生活家计划 Banner */
+/* 生活家计划 Banner（参考图：浅奶油底 + 橙色艺术字） */
 .jjn_pro_banner {
   margin: 14px 15px 0;
-  height: 80px;
+  height: 84px;
   border-radius: 12px;
-  padding: 0 15px;
-  background: linear-gradient(135deg, #ff7a3b 0%, #ff4d4d 100%);
-  color: #fff;
+  padding: 12px 15px 20px;
+  background: linear-gradient(135deg, #fff7ec 0%, #ffeeda 60%, #ffe3c4 100%);
+  color: #ff6a2b;
   position: relative;
   overflow: hidden;
   display: flex; flex-direction: column; justify-content: center;
@@ -393,34 +396,34 @@ html, body {
   font-size: 20px; font-weight: 800;
   letter-spacing: 1px;
   position: relative;
+  color: #ff6a2b;
   display: flex; align-items: center; gap: 4px;
+  text-shadow: 0 1px 0 rgba(255,255,255,.8);
 }
 .jjn_pro_banner_title::before,
 .jjn_pro_banner_title::after {
-  content: "✦";
-  font-size: 14px; opacity: .85;
+  content: "❋";
+  font-size: 14px; opacity: .9;
   font-weight: 400;
+  color: #ffb15c;
 }
 .jjn_pro_banner_sub {
-  font-size: 12px; opacity: .9; margin-top: 4px;
-}
-.jjn_pro_banner_btns {
-  position: absolute; right: 14px; top: 50%;
-  transform: translateY(-50%);
-  text-align: right;
-  z-index: 1;
+  font-size: 12px; color: #c96f2f; font-weight: 600;
+  margin-top: 4px;
 }
 .jjn_pro_banner_btn {
-  background: #fff; color: #ff4d4d;
+  position: absolute; right: 14px; top: 16px;
+  background: linear-gradient(90deg, #ff8a1e, #ff5b2e);
+  color: #fff;
   font-size: 12px; font-weight: 700;
-  padding: 6px 12px; border-radius: 14px;
+  padding: 7px 14px; border-radius: 16px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  box-shadow: 0 2px 6px rgba(255,106,43,.35);
 }
 .jjn_pro_banner_privacy {
-  font-size: 10px; color: rgba(255,255,255,.75);
-  margin-top: 6px;
+  position: absolute; right: 14px; bottom: 5px;
+  font-size: 10px; color: #b99a7d;
 }
 
 /* 打卡足迹 + 评友中心（2 列白色卡片） */
@@ -453,14 +456,16 @@ html, body {
   display: flex; align-items: center; gap: 8px;
 }
 .jjn_pro_col_icon {
-  width: 32px; height: 32px; border-radius: 50%;
+  width: 30px; height: 30px; border-radius: 50%;
   background: linear-gradient(135deg,#ffd1b8,#ff9a7b);
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
+  font-size: 15px;
+  flex-shrink: 0;
 }
-.jjn_pro_col_icon.jjn_pro_icon_blue { background: linear-gradient(135deg,#bfe2ff,#6bb8ff); }
+.jjn_pro_col_icon.jjn_pro_icon_yellow { background: linear-gradient(135deg,#ffe08a,#ffc04d); }
 .jjn_pro_col_text {
   font-size: 12px; color: #666; line-height: 1.4;
+  white-space: nowrap;
 }
 .jjn_pro_col_text .jjn_pro_hi { color: #333; font-weight: 600; font-size: 13px; display: block; margin-bottom: 2px; }
 
