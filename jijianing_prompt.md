@@ -258,3 +258,5 @@
 | 2026-12-09 | 推送吧（用户替换 jjn_shop02/05/06/07.jpg 与 jjn_shop01_thumb3.jpg 后） | GLM-5.3-Flash | PNG转JPG保持原文件名，curl 验证5张图200，commit 13228f2 推送 GitHub+Gitee |
 
 | 2026-12-09 | 首页确认一下还是使用 iconfont 图标 首页下面那空的还原补上（附参考截图） | GLM-5.3-Flash | 修复 jjn_home.js feed 变量遮蔽致空白 bug；内容流封面接入实拍图(缺图回退emoji)；iconfont 确认 8/10 分类使用，浏览器验证 8 图全载入 PASS |
+
+| 2026-12-11 | 搜索框改成一样的颜色（附大众点评参考截图） | GLM-5.3-Flash | home.html 搜索栏改为白底+橙描边胶囊(#ff6633)+橙色渐变搜索按钮(白字)，浏览器验证样式 PASS |
